@@ -200,7 +200,7 @@ export const courses: Course[] = [
     title: "Tally and Accounting Course in Zirakpur | Eduwrap Institute",
     description: "Join Eduwrap's Tally and accounting course in Zirakpur near Chandigarh. Learn TallyPrime, GST, TDS and payroll with practical training. Book a demo.",
     keywords: ["Tally course in Zirakpur", "Tally Prime course Zirakpur", "GST course Zirakpur", "accounting course in Zirakpur", "Tally training near Chandigarh", "Eduwrap"],
-    heroText: "Learn TallyPrime, GST, TDS, payroll and everyday accounting at Eduwrap Computer Training Institute, near Chandigarh.",
+    heroText: "Learn TallyPrime with GST, payroll, taxation, inventory management and practical accounting at Eduwrap Computer Institute in Zirakpur, near Chandigarh.",
     overview: "Eduwrap's Tally and GST course teaches you to manage business accounts, records and taxation with confidence. Use TallyPrime to record transactions, manage ledgers, create invoices and track business expenses. Start with accounting fundamentals, then learn GST, TDS, payroll and reporting, with no background needed.",
     image: "/assets/images/Tally-and-Accounting-Course.webp",
     logos: ["TallyPrime logo.webp", "ZohoBooks logo-crop.webp", "Gst.webp", "Microsoft_Office_Excel.webp", "nergy_vidya.webp", "ipr.webp"],
