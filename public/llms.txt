@@ -1,0 +1,33 @@
+# Eduwrap
+
+> Eduwrap Computer Institute provides practical, career-focused computer and professional training in Zirakpur, Punjab, near Chandigarh, Mohali and Panchkula.
+
+Eduwrap offers instructor-led courses with hands-on practice, projects and career support. Course details, duration and eligibility can vary; refer to each course page or contact Eduwrap for current batch information.
+
+## Institute information
+
+- Website: https://eduwrap.com/
+- Location: 2nd Floor, SCO 4, Balaji Enclave, Patiala Road, Badal Colony, Utrathiya, Zirakpur, Punjab 140603, India
+- Phone and WhatsApp: +91 7740009619
+- Email: info.eduwrap@gmail.com
+- Courses are delivered at the Zirakpur institute. Contact Eduwrap for current schedules, fees and admissions.
+
+## Courses
+
+- [Digital Marketing Course in Zirakpur](https://eduwrap.com/courses/digital-marketing): SEO, Google and Meta Ads, content, analytics, campaign practice and portfolio work.
+- [AI and Machine Learning Course](https://eduwrap.com/courses/artificial-intelligence-machine-learning): Practical AI, machine learning, Python and project work.
+- [Data Analytics Course](https://eduwrap.com/courses/data-analytics): Excel, SQL, Python, R, Power BI, Tableau and analytics projects.
+- [Web Development Course](https://eduwrap.com/courses/web-development): Front-end and full-stack web development with modern tools and projects.
+- [App Development Course](https://eduwrap.com/courses/app-development): Mobile app design and development, including Flutter and React Native.
+- [AutoCAD and SketchUp Course](https://eduwrap.com/courses/autocad-sketchup): 2D drafting, 3D modelling and design workflows.
+- [Cyber Security Course](https://eduwrap.com/courses/cyber-security): Network security, ethical hacking fundamentals and supervised lab practice.
+- [Tally and Accounting Course](https://eduwrap.com/courses/tally-accounting): TallyPrime, GST, accounting, taxation, inventory, payroll and reporting.
+- [Basic Computer Course](https://eduwrap.com/courses/basic-computer-course): Computer fundamentals, office software, typing, email and internet skills.
+
+## More information
+
+- [All courses](https://eduwrap.com/courses)
+- [Contact Eduwrap](https://eduwrap.com/contact)
+- [About Eduwrap](https://eduwrap.com/about)
+- [Frequently asked questions](https://eduwrap.com/faq)
+- [Blog](https://eduwrap.com/blog)
