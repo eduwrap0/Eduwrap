@@ -1,0 +1,123 @@
+import type { FaqItem } from "@/components/Faq";
+
+export const homeFaqs: FaqItem[] = [
+  { question: "How do I choose the right computer institute in Zirakpur?", answer: "Look for experienced mentors, daily practice, real projects, a valid certificate and honest job support. Eduwrap offers these at our computer center in Zirakpur near Chandigarh, and you can attend a free demo class before you decide." },
+  { question: "Which computer courses can I join at Eduwrap?", answer: "We offer Digital Marketing, AI and Machine Learning, Data Analytics, Web Development, App Development, AutoCAD and SketchUp, Cyber Security, Tally and Accounting, and a Basic Computer Course. Tell us your interest and we will suggest a good fit." },
+  { question: "Who can join your computer classes?", answer: "Students, graduates, working professionals and complete beginners can all join. Pick a course based on what you want to learn and where you want to go." },
+  { question: "Do I need to know coding before I join?", answer: "No. Several courses are made for beginners, and we start from the basics. Coding courses such as Web Development and App Development build up step by step." },
+  { question: "Do you offer a computer course with job placement support?", answer: "Yes, we give job support during and after your training. We help you build your resume, prepare for interviews and understand how to apply. A job also depends on your skills, practice and interview performance, so our focus is to make you job-ready." },
+  { question: "Will I work on real projects?", answer: "Yes. Every course includes projects and practice tasks, so you use each skill instead of only reading about it. These projects can go into your portfolio and resume." },
+  { question: "Can I learn online, or do I have to come to the Zirakpur centre?", answer: "You can do either. Join classes at our centre if you live in Zirakpur, Chandigarh, Mohali or Panchkula, or study from home through our online option." },
+  { question: "Will I get a certificate?", answer: "Yes, you receive a certificate after you complete your course. You can add it to your resume for jobs and internships, and employers can check it on our Verify Certificate page." },
+  { question: "What are the course fees and batch timings?", answer: "Fees and timings depend on the course and batch. Book a free demo class or call +91 7740009619, and our team will share current fees and the next batch dates." },
+  { question: "Where is Eduwrap located?", answer: "We are at 2nd Floor, SCO 4, Balaji Enclave, Patiala Road, Badal Colony, Utrathiya, Zirakpur, Punjab 140603. Call +91 7740009619 or contact us on WhatsApp." },
+];
+
+export const aboutFaqs: FaqItem[] = [
+  { question: "What is Eduwrap's mission?", answer: "Eduwrap's mission is to bridge the gap between education and industry through practical training, expert mentorship, and career-focused learning experiences." },
+  { question: "When was Eduwrap established?", answer: "Eduwrap was established in 2022. Our team brings more than eight years of experience to the courses." },
+  { question: "Is Eduwrap ISO certified?", answer: "Yes. Eduwrap is ISO 9001:2015 certified. It is an international standard for quality management systems." },
+  { question: "Who are the trainers at Eduwrap?", answer: "Our programs are led by experienced trainers with practical knowledge of the tools, workflows, and expectations relevant to their industries." },
+  { question: "What kind of learning approach does Eduwrap follow?", answer: "We use a project-based approach that combines essential concepts with guided exercises, real-world tools, practical assignments, and portfolio-focused projects." },
+  { question: "Does Eduwrap update its course curriculum?", answer: "Yes. Course content is reviewed and updated to reflect changing technologies, industry tools, and the skills employers expect from candidates." },
+  { question: "Where is Eduwrap located?", answer: "Eduwrap Computer Training Institute is at 2nd Floor, SCO-4, Balaji Enclave, Patiala Road, Badal Colony, Utrathiya, Zirakpur, Punjab 140603, near Chandigarh. Contact our team before visiting for guidance or a counselling session." },
+];
+
+export const courseFaqsBySlug: Record<string, FaqItem[]> = {
+  "digital-marketing": [
+    { question: "Do I need marketing experience to join?", answer: "No. The course starts from the basics, so beginners can follow every module. If you already work in marketing, use it to fill gaps and learn paid ads and analytics." },
+    { question: "Which tools will I learn?", answer: "You learn Google Ads, Meta Ads, Google Analytics, Google Tag Manager, Google Search Console and Mailchimp, plus keyword research and reporting tools." },
+    { question: "Will I work on real campaigns?", answer: "Yes. Practise on campaigns during the course and finish with a client-style project you can add to your portfolio." },
+    { question: "What jobs can I aim for after this course?", answer: "Common entry-level roles include digital marketing executive, SEO executive, social media marketer and paid ads associate. Some students also start freelancing." },
+    { question: "Is this a good digital marketing course for job seekers?", answer: "Yes. The curriculum follows the skills entry-level marketing jobs ask for, and we help with resume writing and interview preparation. Employment also depends on your skills and interview performance, so we focus on helping you become job-ready." },
+    { question: "How long is the digital marketing course in Zirakpur?", answer: "The course runs for 24 weeks across 20 modules, covering SEO and content, paid ads, analytics, applied AI and a final project." },
+    { question: "Will I get a certificate?", answer: "Yes. You receive a course certificate after you finish, and employers can check it on our", link: { label: "Verify Certificate page", href: "/verify-certificate" } },
+    { question: "Where is your digital marketing institute in Zirakpur, and how do I join?", answer: "We are at 2nd Floor, SCO 4, Balaji Enclave, Patiala Road, Badal Colony, Utrathiya, Zirakpur, Punjab 140603. Book a free demo class or call +91 7740009619, and our team will share current fees and the next batch dates." },
+  ],
+  "artificial-intelligence-machine-learning": [
+    { question: "Do I need coding experience to join this AI ML course?", answer: "No. The foundational modules need no prior coding experience. Python and technical concepts are introduced gradually, so beginners can follow along comfortably." },
+    { question: "Which AI tools are covered in the course?", answer: "You will work with ChatGPT, Claude, Google AI Studio, n8n, TensorFlow and Scikit-learn, along with prompt engineering and workflow automation." },
+    { question: "What projects will I build during AI training?", answer: "You may build content systems, business automations, chatbots, summarization tools and AI-powered workflows for your portfolio." },
+    { question: "Is this an AI ML course for jobs?", answer: "Yes. The program supports job readiness through portfolio building, career preparation and job assistance for eligible learners." },
+    { question: "What career paths can this course support?", answer: "The skills apply to roles in AI automation, prompt engineering, AI-assisted content, product operations and generative AI implementation." },
+    { question: "Where is the AI institute located?", answer: "Eduwrap is at 2nd Floor, SCO-4, Balaji Enclave, Patiala Road, Utrathiya, Zirakpur, Punjab 140603. It is easy to reach from Chandigarh, Mohali and Panchkula." },
+    { question: "How long is the AI ML course?", answer: "The course runs for 24 weeks, with classroom learning, hands-on practice and live projects." },
+  ],
+  "data-analytics": [
+    { question: "Is the Data Analytics course suitable for beginners?", answer: "Yes. The program starts with spreadsheets and data concepts before progressing to SQL, Python, visualization, and dashboards." },
+    { question: "Which tools will I learn?", answer: "You will learn Excel, MySQL, Python with Pandas and NumPy, Matplotlib, Seaborn, and Power BI through guided exercises and projects." },
+    { question: "Do I need advanced mathematics?", answer: "No advanced mathematics is required to begin. Relevant statistical concepts are explained during the program." },
+    { question: "Will I create a data analytics portfolio?", answer: "Yes. You will complete an end-to-end analytics project and build dashboards and reports for your portfolio." },
+    { question: "How long is the course?", answer: "The course runs for 24 weeks across eight modules, from Excel and SQL through Python, visualization, Power BI and a capstone project." },
+    { question: "What is the fee for the course in Zirakpur?", answer: "Call +91 7740009619 or book a free demo class and our team will share the current fee." },
+    { question: "Will I get a certificate?", answer: "Yes. You receive a course completion certificate. You can check it on our Verify Certificate page." },
+    { question: "Do you help with placement?", answer: "We help with your resume, portfolio and interview preparation during and after the course." },
+    { question: "Can I attend online or in the classroom?", answer: "You can attend classes at our Zirakpur centre or ask our team about the available online batches." },
+    { question: "Where is Eduwrap located?", answer: "2nd Floor, SCO-4, Balaji Enclave, Patiala Road, Badal Colony, Utrathiya, Zirakpur, Punjab 140603, close to Chandigarh, Mohali and Panchkula." },
+  ],
+  "web-development": [
+    { question: "Can I join without coding experience?", answer: "Yes. You will start with HTML, CSS, and JavaScript before learning React, backend development, databases, and deployment." },
+    { question: "Which web technologies are taught?", answer: "The course covers HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Git, APIs, and authentication." },
+    { question: "Will I build and deploy complete websites?", answer: "Yes. You will build responsive frontend projects and full-stack applications, then deploy and present them in your portfolio." },
+    { question: "What jobs can I apply for?", answer: "Depending on your skills and portfolio, you can pursue junior frontend, backend, full-stack, React, or Node.js roles." },
+    { question: "Which is the best web development course in Zirakpur?", answer: "The best course is one with a current syllabus, live projects and supportive mentors. Eduwrap's 24-week full stack course covers React, Node.js and MongoDB with hands-on practice and placement assistance." },
+    { question: "What is the duration of the web development course?", answer: "The full stack course runs for 24 weeks. Contact us for current batch timings and fees." },
+    { question: "Is this a web designing course or a web development course?", answer: "Both. You learn to design responsive layouts (web designing) and to build the server logic and database behind them (web development)." },
+    { question: "Do I get a certificate after the course?", answer: "Yes. You receive an Eduwrap certificate on completion, and it can be checked on our Verify Certificate page." , link: { label: "Verify Certificate", href: "/verify-certificate" } },
+    { question: "Do you offer online full stack developer classes?", answer: "Yes. You can ask our team about current online live batch timings and availability." },
+    { question: "Where is the institute located?", answer: "Eduwrap is at 2nd Floor, SCO-4, Balaji Enclave, Patiala Road, Badal Colony, Utrathiya, Zirakpur, Punjab 140603. It is easy to reach from Chandigarh, Mohali, Panchkula and Ambala Road." },
+  ],
+  "app-development": [
+    { question: "Will I learn Android and iOS development?", answer: "Yes. The program focuses on cross-platform development, so you can build apps for both Android and iOS from one codebase." },
+    { question: "Does the course use Flutter or React Native?", answer: "Our main track uses Flutter, with an introduction to React Native, so you understand both popular cross-platform options." },
+    { question: "Will I learn backend and Firebase integration?", answer: "Yes. You work with authentication, APIs, databases, push notifications and real-time features." },
+    { question: "Will I learn how to publish an app?", answer: "Yes. The deployment module covers app preparation, testing, release builds and the key steps for publishing to the app stores." },
+    { question: "Which is the best app development institute in Zirakpur?", answer: "The best institute is one with a current syllabus, live projects and supportive mentors. Eduwrap's 24-week course covers Flutter, Firebase and store publishing with hands-on practice and placement assistance, and it is rated 4.9 by learners." },
+    { question: "Can a beginner join the mobile app development course?", answer: "Yes. We start from the basics, so you do not need coding experience. Concepts are taught step by step in simple language." },
+    { question: "What is the duration and fee of the course?", answer: "The course runs for 24 weeks. Contact us for current batch timings and fees." },
+    { question: "Do you offer Flutter training in Zirakpur?", answer: "Yes. Flutter is the main framework in our app development course, covering widgets, state management, navigation, animations and Firebase." },
+    { question: "Do I get a certificate after the course?", answer: "Yes. You receive an Eduwrap certificate on completion, and it can be checked on our Verify Certificate page.", link: { label: "Verify Certificate", href: "/verify-certificate" } },
+    { question: "Where is the institute located?", answer: "Eduwrap is at 2nd Floor, SCO-4, Balaji Enclave, Patiala Road, Badal Colony, Utrathiya, Zirakpur, Punjab 140603. It is easy to reach from Chandigarh, Mohali, Panchkula and Ambala Road." },
+  ],
+  "autocad-sketchup": [
+    { question: "Who should join this course?", answer: "Anyone interested in architecture, interior design, civil or mechanical engineering, product design, drafting, or 3D visualization can join." },
+    { question: "Do I need previous design software experience?", answer: "No. We start with the basics of drawing and modelling, then move to professional drafting, materials, lighting, and rendering." },
+    { question: "Will I learn both 2D drafting and 3D modelling?", answer: "Yes. AutoCAD covers technical drafting and 3D fundamentals, while SketchUp focuses on 3D modelling, interiors, and visualization." },
+    { question: "Is SketchUp useful for interior design?", answer: "Yes. SketchUp helps interior designers plan layouts, create furniture and ceiling designs, and show clients realistic views." },
+    { question: "Does the course include V-Ray rendering?", answer: "Yes. The course covers V-Ray lighting, materials, camera setup, and render settings." },
+    { question: "Will I get a certificate?", answer: "Yes. You receive a course completion certificate, which you can verify on our website." },
+    { question: "What are the AutoCAD and SketchUp course fees in Zirakpur?", answer: "Fees depend on the batch and modules selected. Contact our team for the latest details and a personal course plan." },
+    { question: "Will I build a design portfolio?", answer: "Yes. You will complete practical projects that show your drafting, modelling, and presentation skills." },
+  ],
+  "cyber-security": [
+    { question: "Can beginners join the cyber security course in Zirakpur?", answer: "Yes. It starts with networking, operating systems and security principles before moving to ethical hacking and security operations." },
+    { question: "Does the course include practical labs?", answer: "Yes. Authorized labs cover reconnaissance, vulnerability assessment, penetration testing, incident response and reporting." },
+    { question: "Which security tools will I learn?", answer: "You will work with tools such as Kali Linux, Metasploit, Splunk, network scanners and web security testing utilities in authorized lab environments." },
+    { question: "Does the cyber security course prepare me for certifications?", answer: "It builds foundations relevant to entry-level security certifications. Certification exams and fees are separate unless explicitly stated." },
+    { question: "How long is cyber security training?", answer: "The course is 24 weeks. Contact our team for current class timings and the weekly schedule." },
+    { question: "Where is the cyber security training institute in Zirakpur?", answer: "Eduwrap Computer Training Institute is at 2nd Floor, SCO-4, Balaji Enclave, Badal Colony, Utrathiya, Zirakpur, Punjab 140603, on Patiala Road near Chandigarh, Mohali and Panchkula." },
+    { question: "Can I attend a demo session before joining?", answer: "Yes. Book a demo session through the form on this page or our contact page, and our team will share the details." },
+  ],
+  "tally-accounting": [
+    { question: "Do I need an accounting background to join the Tally and Accounting course in Zirakpur?", answer: "No. The course starts with accounting fundamentals before TallyPrime, taxation, payroll and reporting." },
+    { question: "Will I learn about GST filing and compliance?", answer: "Yes. You will learn GST concepts, input tax credit, returns, e-invoicing and practical compliance workflows." },
+    { question: "Which accounting tools are covered?", answer: "The program focuses on TallyPrime and introduces relevant workflows in Excel and digital accounting tools such as Zoho Books." },
+    { question: "What jobs can I pursue after Tally and Accounting training?", answer: "You can prepare for roles such as accounts assistant, Tally operator, billing executive, junior accountant or GST support executive. Roles depend on your skills and what employers are hiring for." },
+    { question: "How long is the Tally and accounting course?", answer: "The course is 24 weeks. Contact our team for current class timings and the weekly schedule." },
+    { question: "Where is the Tally and Accounting training institute in Zirakpur?", answer: "Eduwrap Computer Training Institute is at 2nd Floor, SCO-4, Balaji Enclave, Badal Colony, Utrathiya, Zirakpur, Punjab 140603, on Patiala Road near Chandigarh, Mohali and Panchkula." },
+    { question: "Can I attend a demo session before joining?", answer: "Yes. Book a demo session through the form on this page or our contact page, and our team will share the details." },
+  ],
+  "basic-computer-course": [
+    { question: "Is the Basic Computer Course in Zirakpur suitable for complete beginners?", answer: "Yes. It begins with computer fundamentals and file management before office applications and internet skills." },
+    { question: "Which Microsoft Office apps will I learn?", answer: "You will receive practical training in Word, Excel and PowerPoint, including documents, formulas, charts and presentations." },
+    { question: "Are the classes practical or theory-based?", answer: "The course is primarily practical, with exercises in documents, data, presentations, email and file organization." },
+    { question: "How will this course help my career?", answer: "It builds essential digital skills for office work, administration, data entry, customer support, further study and productivity." },
+    { question: "How long is basic computer training?", answer: "The course is listed as 24 weeks. Contact our team to confirm current class timings and the weekly schedule." },
+    { question: "Where is the basic computer training institute in Zirakpur?", answer: "Eduwrap Computer Training Institute is on Patiala Road in Zirakpur, close to Chandigarh, Mohali and Panchkula. Visit 2nd Floor, SCO-4, Balaji Enclave, Badal Colony, Utrathiya, Zirakpur, Punjab 140603." },
+    { question: "Can I attend a demo session before joining?", answer: "Yes. Book a demo session through the form on this page or the contact page, and our team will share the details." },
+  ],
+};
+
+export function getCourseFaqs(slug: string): FaqItem[] {
+  return courseFaqsBySlug[slug] ?? [];
+}
