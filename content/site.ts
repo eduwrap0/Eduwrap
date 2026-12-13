@@ -14,6 +14,8 @@ export const socialProfiles = [
   { icon: "facebook", label: "Facebook", handle: "Eduwrap", url: "https://www.facebook.com/eduwrap/" },
   { icon: "twitter", label: "X / Twitter", handle: "@eduwrap1", url: "https://x.com/eduwrap1" },
   { icon: "instagram", label: "Instagram", handle: "@eduwrap", url: "https://www.instagram.com/eduwrap/" },
+  { icon: "at", label: "Threads", handle: "@eduwrap", url: "https://www.threads.com/@eduwrap" },
+  { icon: "medium", label: "Medium", handle: "@eduwrap", url: "https://medium.com/@eduwrap" },
   { icon: "linkedin", label: "LinkedIn", handle: "Eduwrap", url: "https://linkedin.com/company/eduwrap-computer-training-institute" },
   { icon: "youtube", label: "YouTube", handle: "@eduwrap", url: "https://www.youtube.com/@eduwrap" },
   { icon: "quora", label: "Quora", handle: "Eduwrap", url: "https://eduwrap.quora.com/" },

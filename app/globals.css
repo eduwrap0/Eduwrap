@@ -4550,6 +4550,11 @@ body .fs-5 {
   bottom: auto;
 }
 
+.social-links .social-circle:nth-child(5) .tooltip-text {
+  top: auto;
+  bottom: 120%;
+}
+
 .social-circle:hover .tooltip-text,
 .social-circle:focus-visible .tooltip-text {
   visibility: visible;
@@ -6865,9 +6870,14 @@ body .fs-5 {
 
 .social-links {
   display: grid;
-  grid-template-columns: repeat(4, 48px);
-  gap: 6px 6px;
+  grid-template-columns: repeat(5, 40px);
+  gap: 8px;
   margin-bottom: 32px;
+}
+
+.social-links .social-circle {
+  width: 40px;
+  height: 40px;
 }
 
 .batch-grid {
