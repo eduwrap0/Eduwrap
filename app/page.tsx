@@ -25,10 +25,10 @@ import type { GalleryImageRecord } from "@/types/gallery";
 import type { VideoTestimonialRecord } from "@/types/video-testimonial";
 
 const defaultMetadata: Metadata = pageMetadata(
-  "Computer Institute in Zirakpur | Job-Oriented Courses | Eduwrap",
-  "Eduwrap is a computer institute in Zirakpur near Chandigarh. Join job-oriented computer courses with practical training, projects and placement support.",
+  "Eduwrap Computer Training Institute | Zirakpur",
+  "Join Eduwrap, an ISO 9001:2015 certified computer institute in Zirakpur near Chandigarh. Learn from Google Certified faculty through practical training, live projects and career-focused courses.",
   "/",
-  ["computer courses in Zirakpur", "computer center in Zirakpur", "computer classes near Chandigarh", "job-oriented course in Zirakpur", "computer course with job placement"]
+  ["computer courses in Zirakpur","computer institute near me","computer institute in Zirakpur", "computer center in Zirakpur", "computer classes near Chandigarh", "job-oriented course in Zirakpur", "computer course with job placement"]
 );
 export async function generateMetadata(): Promise<Metadata> { return applySeoMetadata("/", defaultMetadata); }
 

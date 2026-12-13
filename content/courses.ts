@@ -8,7 +8,7 @@ const webMod = (title: string, description: string, topics: string): CourseModul
 export const courses: Course[] = [
   make({
     slug: "digital-marketing", cardTitle: "Digital Marketing", name: "Digital Marketing Course in Zirakpur",
-    title: "Digital Marketing Course in Zirakpur | Eduwrap",
+    title: "Digital Marketing Institute In Zirakpur | Eduwrap",
     description: "Join the digital marketing course at Eduwrap in Zirakpur. Learn SEO, Google Ads, Meta Ads and analytics with real projects and job support. Book a free demo.",
     keywords: ["digital marketing course in Zirakpur", "best digital marketing course in Zirakpur", "digital marketing institute in Zirakpur", "digital marketing training in Zirakpur", "digital marketing course for job", "digital marketing course", "digital marketing training", "digital marketing institute"],
     heroText: "Learn SEO, Google, Meta Ads and Google Analytics. Build a portfolio. Get ready for your first digital marketing job.",
@@ -46,7 +46,7 @@ export const courses: Course[] = [
   }),
   make({
     slug: "artificial-intelligence-machine-learning", cardTitle: "Artificial Intelligence & Machine Learning", name: "AI & ML Course in Zirakpur",
-    title: "AI & ML Course in Zirakpur | Eduwrap",
+    title: "AI & ML Institute in Zirakpur | Eduwrap",
     description: "Learn practical AI and machine learning skills in Zirakpur through real projects, expert mentors and job assistance in a 24-week program at Eduwrap.",
     keywords: ["AI course in Zirakpur", "AI and ML course in Zirakpur", "best AI ML institute in Zirakpur", "machine learning course near Chandigarh", "AI training in Zirakpur", "artificial intelligence course", "machine learning training", "prompt engineering course"],
     heroText: "Learn practical AI and machine learning skills with real projects, expert mentors and job assistance.",
@@ -73,7 +73,7 @@ export const courses: Course[] = [
   }),
   make({
     slug: "data-analytics", cardTitle: "Data Analytics", name: "Data Analytics Course in Zirakpur",
-    title: "Data Analytics Course in Zirakpur | SQL, Python & Power BI",
+    title: "Data Analytics Institute in Zirakpur | SQL, Python & Power BI",
     description: "Learn data analytics in Zirakpur: Excel, SQL, Python and Power BI in a 24-week course with live projects, a capstone and placement support.",
     keywords: ["data analytics course in Zirakpur", "data analytics training in Zirakpur", "SQL training", "Python analytics", "Power BI course"],
     heroText: "Go from spreadsheets to dashboards in 24 weeks, with live projects and mentor support.",
@@ -99,7 +99,7 @@ export const courses: Course[] = [
   }),
   make({
     slug: "web-development", cardTitle: "Web Development", name: "Web Development Course",
-    title: "Web Development Course in Zirakpur | Best Institute â€“ Eduwrap",
+    title: "Web Development Course in Zirakpur | Best Institute In Eduwrap",
     description: "Join Eduwrap, the best web development institute in Zirakpur near Chandigarh. Learn full stack with React, Node.js & MongoDB. Live projects, certificate & placement.",
     keywords: ["web development course in zirakpur", "web development course", "web development institute", "web designing institute in zirakpur", "web development institute in zirakpur", "website designing institute", "website designing institute in zirakpur near chandigarh", "best web development institute", "website development course", "learn full stack web development", "web development courses online with certificate", "best online full stack developer course", "full stack developer classes", "web programming course"],
     heroText: "Join Eduwrap, a trusted web development institute in Zirakpur near Chandigarh. Learn React, Node.js, MongoDB and modern CSS through live projects and real mentoring.",

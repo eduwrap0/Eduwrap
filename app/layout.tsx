@@ -11,8 +11,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Eduwrap Computer Training Institute | Zirakpur", template: "%s" },
-  description: "Eduwrap is an ISO 9001:2015 and Google Certified computer institute in Zirakpur near Chandigarh, offering job-oriented courses, practical training, live projects and career support.",
-  keywords: ["computer courses in Zirakpur", "computer center in Zirakpur", "computer classes near Chandigarh", "job-oriented course in Zirakpur", "computer course with job placement"],
+  description: "Join Eduwrap, an ISO 9001:2015 certified computer institute in Zirakpur near Chandigarh. Learn from Google Certified faculty through practical training, live projects and career-focused courses.",
+  keywords: ["computer courses in Zirakpur","computer institute near me","computer institute in Zirakpur", "computer center in Zirakpur", "computer classes near Chandigarh", "job-oriented course in Zirakpur", "computer course with job placement"],
   applicationName: "Eduwrap",
   openGraph: {
     type: "website",
