@@ -25,7 +25,7 @@ export function Hero({ title, text, supportingText, compact = false, compactHeig
         <div className={`hero-trust-strip${home ? " home-hero-trust-strip" : ""}`} aria-label="Institute certifications and registrations">
           <div className="hero-trust-item"><i className="fa fa-certificate" aria-hidden="true" /><span><strong>ISO 9001:2015</strong><b>Certified</b></span></div>
           <div className="hero-trust-item"><i className="fa fa-university" aria-hidden="true" /><span><strong>Govt. Regd.</strong><b>Institute</b></span></div>
-          <div className="hero-trust-item"><i className="fa fa-google" aria-hidden="true" /><span><strong>Google</strong><b>Certified Institute</b></span></div>
+          <div className="hero-trust-item"><i className="fa fa-google" aria-hidden="true" /><span><strong>Google</strong><b>Certified Faculties</b></span></div>
         </div>
         {showActions && <div className={`pt-4 hero-actions${home ? " home-hero-actions" : ""}`}>{heroActions.map((action) => <Link key={action.label} href={action.href} className={`btn rounded-3 wdth-100 mt-2 py-2 ${action.secondary ? "btn-outline-light hc" : "btn-light"}`}>{action.label}</Link>)}</div>}
       </div></div>
