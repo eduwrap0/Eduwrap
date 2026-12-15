@@ -38,8 +38,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       "@id": `${siteUrl}/#organization`,
       name: site.name,
       url: `${siteUrl}/`,
-      logo: `${siteUrl}/assets/images/logo-dark-cf3f5756.webp`,
-      image: `${siteUrl}/assets/images/logo-dark-cf3f5756.webp`,
+      logo: `${siteUrl}/assets/images/logo-dark.webp`,
+      image: `${siteUrl}/assets/images/logo-dark.webp`,
       telephone: site.phone,
       email: site.email,
       address: {

@@ -38,8 +38,8 @@ export function Header() {
     <nav className={`navbar navbar-expand-lg navbar-dark nav-color${pathname === "/about" ? " about-navbar" : ""}${isBlogArticle ? " blog-navbar" : ""}${isThankYouPage ? " thank-you-navbar" : ""}${scrolled ? " scrolled" : ""}`} aria-label="Main navigation">
       <div className="container">
         <Link className="navbar-brand d-flex align-items-center" href="/" onClick={closeMenu}>
-          <Image src="/assets/images/logo-light-60a64c68.webp" alt="Eduwrap" width={1932} height={426} className="light-logo" priority />
-          <Image src="/assets/images/logo-dark-cf3f5756.webp" alt="Eduwrap" width={1932} height={426} className="dark-logo" priority />
+          <Image src="/assets/images/logo-light.webp" alt="Eduwrap" width={1932} height={426} className="light-logo" priority />
+          <Image src="/assets/images/logo-dark.webp" alt="Eduwrap" width={1932} height={426} className="dark-logo" priority />
         </Link>
         <button className="navbar-toggler" type="button" aria-expanded={open} aria-controls="navbarMain" aria-label="Toggle navigation" onClick={() => { if (open) setOpen(false); else { setCoursesOpen(false); setOpen(true); } }}>
           <span className="navbar-toggler-icon" />
