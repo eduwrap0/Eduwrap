@@ -37,7 +37,7 @@ export function AppShell({ user, children }: { user: SafeUser; children: React.R
     <div className={`app-layout portal-${user.role}`}>
       <aside className={`app-sidebar ${open ? "is-open" : ""}`} aria-label="Application navigation">
         <Link href={home} className="app-brand">
-          <Image src="/assets/images/logo-dark-cf3f5756.webp" alt="Eduwrap" width={180} height={40} priority />
+          <Image src="/assets/images/logo-dark.webp" alt="Eduwrap" width={180} height={40} priority />
         </Link>
         <p className="app-nav-label">Workspace</p>
         <nav className="app-nav">

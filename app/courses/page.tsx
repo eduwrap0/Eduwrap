@@ -22,6 +22,21 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 2, name: "Courses" },
   ],
 };
+const courseListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Computer Courses at Eduwrap",
+  itemListElement: courses.map((course, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Course",
+      name: course.cardTitle,
+      description: course.description,
+      url: `${site.url.replace(/\/+$/, "")}/courses/${course.slug}`,
+    },
+  })),
+};
 const defaultMetadata: Metadata = {
   ...pageMetadata(title, description, "/courses", [
     "computer courses in Zirakpur near Chandigarh", "job oriented courses in Zirakpur", "professional computer courses in Zirakpur", "computer classes in Zirakpur", "IT courses in Zirakpur near Chandigarh", "professional IT training in Zirakpur", "short term computer courses in Zirakpur", "computer training institute in Zirakpur", "best computer institute in Zirakpur",
@@ -55,6 +70,7 @@ export default function CoursesPage() {
     <Faq items={courseFaqs} title="Frequently Asked Questions" intro="Quick answers about our computer courses in Zirakpur, projects and job support." />
     <FaqJsonLd items={courseFaqs} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseListSchema).replace(/</g, "\\u003c") }} />
     <LearningCtaSection
       title="Ready to Start Your Computer Course in Zirakpur?"
       description="You do not need to know everything before you begin. Choose one course, learn it well and keep moving forward with mentor support from a computer institute near Chandigarh."
