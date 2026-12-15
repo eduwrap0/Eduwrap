@@ -85,7 +85,7 @@ export default async function HomePage() {
         <div className="programs-intro text-center">
           <span className="programs-intro-label">Career-focused learning</span>
           <h2 className="fw-bold">Job-Oriented Computer Courses in Zirakpur</h2>
-          <p>Looking for computer classes in Zirakpur that lead somewhere? Every Eduwrap course offers clear lessons, hands-on practice and project work, so you truly understand each skill. Get a course certificate for your resume, plus resume building and interview preparation support.</p>
+          <p>Looking for computer classes in Zirakpur that lead somewhere? Every Eduwrap course offers clear lessons, hands-on practice and project work, so you truly understand each skill. Get a course certificate for your resume and interview preparation support.</p>
         </div>
       </div>
     </section>

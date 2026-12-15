@@ -10,8 +10,6 @@ export default function robots(): MetadataRoute.Robots {
     "/dashboard/",
     "/login",
     "/preview/",
-    "/assets/images/b2.webp",
-    "/assets/images/bm.webp",
   ];
   const userAgents = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "Google-Extended", "Googlebot", "Bingbot"];
 

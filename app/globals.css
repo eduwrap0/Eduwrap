@@ -6840,6 +6840,19 @@ body .fs-5 {
   z-index: 0;
 }
 
+.home-hero,
+.gradient-hero {
+  background: linear-gradient(to right, #e97962 0%, #cc4c5b 50%, #a70e49 100%);
+}
+
+.home-hero .hero-img {
+  width: min(39%) !important;
+  left: auto !important;
+  right: 120px !important;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
 .hero>.container {
   position: relative;
   z-index: 2;
@@ -16376,7 +16389,7 @@ footer .footer-copyright p {
 }
 
 .certificate-verify-masthead {
-  background: #a00b44 url("/assets/images/b2.webp") center/cover no-repeat;
+  background: linear-gradient(to right, #e97962 0%, #cc4c5b 50%, #a70e49 100%);
 }
 
 .certificate-verify-masthead::before {
