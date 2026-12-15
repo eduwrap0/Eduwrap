@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 type HeroBreadcrumb = { label: string; href?: string };
-type HeroProps = { title: string; text: string; supportingText?: string; compact?: boolean; compactHeight?: number; home?: boolean; showStats?: boolean; showActions?: boolean; breadcrumbs?: HeroBreadcrumb[]; desktopImageAlt?: string; mobileImageAlt?: string; className?: string; actions?: Array<{ label: string; href: string; secondary?: boolean }> };
+type HeroProps = { title: string; text: ReactNode; supportingText?: string; compact?: boolean; compactHeight?: number; home?: boolean; showStats?: boolean; showActions?: boolean; breadcrumbs?: HeroBreadcrumb[]; desktopImageAlt?: string; mobileImageAlt?: string; className?: string; actions?: Array<{ label: string; href: string; secondary?: boolean }> };
 
 export function Hero({ title, text, supportingText, compact = false, compactHeight = 400, home = false, showStats = true, showActions = true, breadcrumbs = [], desktopImageAlt, mobileImageAlt, className = "", actions }: HeroProps) {
   const desktopImage = "/assets/images/hero.webp";
@@ -13,8 +14,8 @@ export function Hero({ title, text, supportingText, compact = false, compactHeig
       <div className={`row h-100 ${compact ? "align-items-center justify-content-center" : "py-2"}`}><div className={contentClass}>
         {breadcrumbs.length > 0 && <nav className="hero-breadcrumbs" aria-label="Breadcrumb">{breadcrumbs.map((breadcrumb, index) => <span key={`${breadcrumb.label}-${index}`}>{index > 0 && <i className="fa fa-angle-right" aria-hidden="true" />}{breadcrumb.href ? <Link href={breadcrumb.href}>{breadcrumb.label}</Link> : <span aria-current="page">{breadcrumb.label}</span>}</span>)}</nav>}
         <h1 className={`mb-3 text-light fw-bold public-page-title${home ? " home-page-title" : ""}`}>{title}</h1>
-        <p className={`${supportingText ? "mb-2" : "mb-4"} text-light fs-5${home ? " fs16 pt-4 fw-bold" : ""}`}>{text}</p>
-        {supportingText && <p className="mb-5 text-light small">{supportingText}</p>}
+        <p className={`${supportingText ? "mb-2" : "mb-4"} text-light fs-5${home ? " fs16 pt-4" : ""}`}>{text}</p>
+        {supportingText && <p className={`mb-5 text-light${home ? " home-hero-supporting-text" : " small"}`}>{supportingText}</p>}
         {showStats && <div className={`d-flex justify-content-center hero-stats hero-shared-stats${home ? " home-hero-stats justify-content-lg-start mb-4" : compact ? " compact-hero-stats" : ""}`} aria-label="Eduwrap training statistics">
           <Stat icon="people_16534299.webp" value="1200+" label="Students" />
           <Stat icon="experience_2303934.webp" value="8+ Years" label="Experience" middle />

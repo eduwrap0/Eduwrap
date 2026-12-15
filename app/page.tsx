@@ -76,7 +76,7 @@ export default async function HomePage() {
     <Hero
       home
       title="Computer Institute in Zirakpur for Job-Ready Skills"
-      text="Learn a skill. Build your confidence. Get ready for your next job."
+      text={<><strong>Learn practical skills</strong> and <strong>Get ready for your next job.</strong></>}
       supportingText="Eduwrap is a computer institute in Zirakpur, close to Chandigarh and Mohali, where students and working professionals learn practical computer skills step by step."
     />
     <BatchImages images={galleryImages} title="Classroom Moments At Eduwrap" description="At Eduwrap, a computer center in Zirakpur, every class is practical and mentor-guided. See real batches learning digital marketing, data analytics, AI, machine learning, web development and other computer skills." />

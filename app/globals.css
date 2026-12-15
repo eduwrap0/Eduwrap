@@ -6853,6 +6853,10 @@ body .fs-5 {
   object-position: right bottom;
 }
 
+.home-hero-supporting-text {
+  font-size: 1rem;
+}
+
 .hero>.container {
   position: relative;
   z-index: 2;
