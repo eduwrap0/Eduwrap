@@ -12,6 +12,7 @@ import { applySeoMetadata } from "@/lib/seo";
 import { LearningCtaSection } from "@/components/LearningCtaSection";
 import { site } from "@/content/site";
 import { AdmissionProcess } from "@/components/AdmissionProcess";
+import { EligibilitySection } from "@/components/EligibilitySection";
 
 const title = "Computer Courses in Zirakpur Near Chandigarh | Eduwrap";
 const description = "Join job-oriented computer courses in Zirakpur near Chandigarh. Computer classes in digital marketing, web, AI, Tally and more. Book a free demo.";
@@ -66,9 +67,10 @@ export default function CoursesPage() {
       <div className="row g-4">{courses.map((course) => <div className="col-lg-4 col-md-6" key={course.slug}><CourseGridCard course={course} /></div>)}</div>
     </section>
     <CourseFinder />
-    <CourseWhyEduwrap />
-    <AdmissionProcess demoHref="#course-enquiry" />
     <LeadForm sectionId="course-enquiry" coursesPage formTitle="Book a Free Demo Class" formSubtitle="Tell us which course you are interested in. Our team will contact you with course details, fees and batch timings." />
+    <CourseWhyEduwrap />
+    <EligibilitySection demoHref="#course-enquiry" />
+    <AdmissionProcess demoHref="#course-enquiry" />
     <Faq items={courseFaqs} title="Frequently Asked Questions" intro="Quick answers about our computer courses in Zirakpur, projects and job support." />
     <FaqJsonLd items={courseFaqs} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />

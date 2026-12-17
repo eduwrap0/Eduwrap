@@ -209,15 +209,6 @@ export default async function CoursePage({ params }: Props) {
     <WhyChooseUs content={isDigitalMarketing ? { ...course.whyChooseUs, title: "Why Choose Our Digital Marketing Institute in Zirakpur?", intro: "At Eduwrap, our digital marketing training gives you guidance, practice time and work you can show." } : course.whyChooseUs} />
     <EligibilitySection demoHref="#course-enquiry" />
     <AdmissionProcess demoHref="#course-enquiry" />
-    {isAutoCadSketchUp && <section className="webdev-content-section webdev-support autocad-details" aria-labelledby="autocad-audience-title">
-      <div className="container">
-        <header className="webdev-section-heading"><span><i className="fa fa-drafting-compass" aria-hidden="true" /> Plan your learning</span><h2 id="autocad-audience-title">Course Details</h2><p>Find out whether the course fits your background and get a clear plan for joining.</p></header>
-        <div className="row g-4 align-items-stretch">
-          <div className="col-lg-7"><article className="webdev-info-card autocad-detail-card"><span className="webdev-info-icon"><i className="fa fa-users" aria-hidden="true" /></span><h3>Who Can Join This Course?</h3><p>This course is designed for architecture, civil and mechanical engineering students, diploma and ITI learners, interior design professionals, draftspeople, and site supervisors. It is also suitable for anyone looking to develop practical skills for a career in design or 3D visualization.</p><div className="webdev-eligibility"><i className="fa fa-check-circle" aria-hidden="true" /><span>No previous design software experience is required. Training starts with the fundamentals.</span></div></article></div>
-          <div className="col-lg-5"><article className="webdev-info-card autocad-detail-card autocad-fees-card"><span className="webdev-info-icon"><i className="fa fa-tag" aria-hidden="true" /></span><h3>AutoCAD and SketchUp Course Fees in Zirakpur</h3><p>Fees vary by selected modules and batch schedule. Weekday, weekend, and flexible options are available. Contact our team for current pricing and a course plan tailored to your goals.</p><div className="autocad-fees-actions"><a className="btn" href="tel:+917740009619"><i className="fa fa-phone" aria-hidden="true" /> Call +91 7740009619</a><a className="autocad-demo-link" href="#course-enquiry">Book a free demo <i className="fa fa-arrow-right" aria-hidden="true" /></a></div></article></div>
-        </div>
-      </div>
-    </section>}
     {isBasicComputer && <BasicComputerGoogleReviews />}
     {isDigitalMarketing && <DigitalMarketingGoogleReviews />}
     {isDataAnalytics && <DataAnalyticsGoogleReviews />}

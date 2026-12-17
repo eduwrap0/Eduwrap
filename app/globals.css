@@ -7297,8 +7297,8 @@ body .fs-5 {
 
 .contact-social-section {
   padding: 4.5rem 0;
-  background: var(--secondary-bg);
-  color: #fff;
+  background: linear-gradient(180deg, #fff 0%, #f8f9fc 100%);
+  color: var(--text-dark);
 }
 
 .contact-social-heading {
@@ -7308,7 +7308,7 @@ body .fs-5 {
 
 .contact-social-heading p {
   margin: 0;
-  color: #bdbdbd;
+  color: #666;
 }
 
 .contact-social-grid {
@@ -7323,10 +7323,10 @@ body .fs-5 {
   gap: .8rem;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid rgba(255, 255, 255, .12);
+  border: 1px solid rgba(var(--primary-rgb), .12);
   border-radius: 14px;
-  background: rgba(255, 255, 255, .06);
-  color: #fff;
+  background: #fff;
+  color: var(--text-dark);
   text-decoration: none;
   transition: transform .25s ease, border-color .25s ease, background-color .25s ease;
 }
@@ -7334,14 +7334,14 @@ body .fs-5 {
 .contact-social-card:hover,
 .contact-social-card:focus-visible {
   transform: translateY(-4px);
-  border-color: rgba(var(--primary-rgb), .75);
-  background: var(--primary-color);
-  color: #fff;
+  border-color: #d9dde3;
+  background: #f1f3f5;
+  color: var(--text-dark);
   outline: none;
 }
 
 .contact-social-card:focus-visible {
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, .45);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .2);
 }
 
 .contact-social-icon {
@@ -7351,7 +7351,8 @@ body .fs-5 {
   height: 42px;
   place-items: center;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .12);
+  background: rgba(var(--primary-rgb), .1);
+  color: var(--primary-color);
   font-size: 1.2rem;
 }
 
@@ -7369,13 +7370,19 @@ body .fs-5 {
 }
 
 .contact-social-copy small {
-  color: #bdbdbd;
+  color: #777;
   font-size: .75rem;
 }
 
 .contact-social-card:hover small,
 .contact-social-card:focus-visible small {
-  color: #fff;
+  color: #666;
+}
+
+.contact-social-card:hover .contact-social-icon,
+.contact-social-card:focus-visible .contact-social-icon {
+  background: #e2e5e9;
+  color: var(--primary-color);
 }
 
 .contact-social-arrow {
@@ -7390,6 +7397,8 @@ body .fs-5 {
   border: 0;
   display: block;
 }
+
+.contact-map-shell { width: 100%; margin: 0; overflow: hidden; border-radius: 14px; }
 
 .opportunity-overview {
   padding: 4.5rem 0;
@@ -7781,6 +7790,28 @@ body .fs-5 {
 }
 
 @media (max-width: 575px) {
+  .contact-page .map-section {
+    width: 100%;
+  }
+
+  .contact-page .contact-map-shell {
+    position: relative;
+    left: 50%;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0;
+    border-radius: 0;
+    transform: translateX(-50%);
+  }
+
+  .contact-page .contact-map {
+    position: static;
+    width: 100% !important;
+    max-width: none !important;
+    height: 460px;
+    transform: none;
+  }
+
   .contact-social-section {
     padding: 3.5rem 0;
   }
