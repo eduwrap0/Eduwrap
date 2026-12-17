@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 const interestAreas: Array<{ marker: string; content: ReactNode }> = [
@@ -38,7 +39,8 @@ export function PracticalCoursesSection() {
                 </article>
               ))}
             </div>
-            <p className="practical-courses-closing">Whether you are a beginner or already have some experience, <strong>practical skill courses online</strong> give you a clear way to learn, practise, and build skills that match your interests.</p>
+            <p className="practical-courses-closing">Want to explore more skill paths? Browse all our courses and find the one that fits your goals.</p>
+            <Link href="/courses" className="practical-courses-link">View All Courses</Link>
           </div>
         </div>
       </div>

@@ -31,7 +31,7 @@ export default async function LoginPage() {
         </div>
 
         <div className="auth-form-panel">
-          <Image src="/assets/images/logo-dark-cf3f5756.webp" alt="Eduwrap" width={210} height={48} className="auth-logo" />
+          <Image src="/assets/images/logo-dark.webp" alt="Eduwrap" width={210} height={48} className="auth-logo" priority />
           <p className="auth-eyebrow">Secure learning portal</p>
           <h1 id="login-heading">Welcome back</h1>
           <p className="text-muted mb-4">Sign in with the credentials provided for your account.</p>

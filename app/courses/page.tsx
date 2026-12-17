@@ -11,6 +11,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { applySeoMetadata } from "@/lib/seo";
 import { LearningCtaSection } from "@/components/LearningCtaSection";
 import { site } from "@/content/site";
+import { AdmissionProcess } from "@/components/AdmissionProcess";
 
 const title = "Computer Courses in Zirakpur Near Chandigarh | Eduwrap";
 const description = "Join job-oriented computer courses in Zirakpur near Chandigarh. Computer classes in digital marketing, web, AI, Tally and more. Book a free demo.";
@@ -66,6 +67,7 @@ export default function CoursesPage() {
     </section>
     <CourseFinder />
     <CourseWhyEduwrap />
+    <AdmissionProcess demoHref="#course-enquiry" />
     <LeadForm sectionId="course-enquiry" coursesPage formTitle="Book a Free Demo Class" formSubtitle="Tell us which course you are interested in. Our team will contact you with course details, fees and batch timings." />
     <Faq items={courseFaqs} title="Frequently Asked Questions" intro="Quick answers about our computer courses in Zirakpur, projects and job support." />
     <FaqJsonLd items={courseFaqs} />

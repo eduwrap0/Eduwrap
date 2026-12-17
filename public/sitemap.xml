@@ -91,12 +91,6 @@
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/login</loc>
-  <priority>0.9</priority>
-  <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
   <loc>http://eduwrap.com/courses/artificial-intelligence-machine-learning#course-curriculum</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
@@ -133,33 +127,9 @@
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/#faqs</loc>
-  <priority>1.0</priority>
-  <changefreq>daily</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
-  <loc>http://eduwrap.com/sitemap.xml</loc>
-  <priority>1.0</priority>
-  <changefreq>daily</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
   <loc>http://eduwrap.com/privacy-policy</loc>
   <priority>0.9</priority>
   <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
-  <loc>http://eduwrap.com/tel:+917740009619</loc>
-  <priority>1.0</priority>
-  <changefreq>daily</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
-  <loc></loc>
-  <priority>1.0</priority>
-  <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 </urlset>

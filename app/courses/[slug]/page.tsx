@@ -9,6 +9,14 @@ import { Faq } from "@/components/Faq";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { BatchImages, ImpactNumbers } from "@/components/SocialProof";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { EligibilitySection } from "@/components/EligibilitySection";
+import { BasicComputerGoogleReviews } from "@/components/BasicComputerGoogleReviews";
+import { DigitalMarketingGoogleReviews } from "@/components/DigitalMarketingGoogleReviews";
+import { DataAnalyticsGoogleReviews } from "@/components/DataAnalyticsGoogleReviews";
+import { TallyGstGoogleReviews } from "@/components/TallyGstGoogleReviews";
+import { WebDevelopmentGoogleReviews } from "@/components/WebDevelopmentGoogleReviews";
+import { AdmissionProcess } from "@/components/AdmissionProcess";
+import { CareerOptionsSection } from "@/components/CareerOptionsSection";
 import { courseBySlug, courses } from "@/content/courses";
 import { getCourseFaqs } from "@/content/faqs";
 import { site } from "@/content/site";
@@ -197,7 +205,10 @@ export default async function CoursePage({ params }: Props) {
       ] : undefined}
       defaultCourse={course.cardTitle}
     />
+    <CareerOptionsSection courseSlug={course.slug} />
     <WhyChooseUs content={isDigitalMarketing ? { ...course.whyChooseUs, title: "Why Choose Our Digital Marketing Institute in Zirakpur?", intro: "At Eduwrap, our digital marketing training gives you guidance, practice time and work you can show." } : course.whyChooseUs} />
+    <EligibilitySection demoHref="#course-enquiry" />
+    <AdmissionProcess demoHref="#course-enquiry" />
     {isAutoCadSketchUp && <section className="webdev-content-section webdev-support autocad-details" aria-labelledby="autocad-audience-title">
       <div className="container">
         <header className="webdev-section-heading"><span><i className="fa fa-drafting-compass" aria-hidden="true" /> Plan your learning</span><h2 id="autocad-audience-title">Course Details</h2><p>Find out whether the course fits your background and get a clear plan for joining.</p></header>
@@ -207,17 +218,11 @@ export default async function CoursePage({ params }: Props) {
         </div>
       </div>
     </section>}
-    {isWebDev && <>
-      <section className="webdev-content-section webdev-audience" aria-labelledby="who-can-join-title"><div className="container"><header className="webdev-section-heading"><span><i className="fa fa-code" aria-hidden="true" /> Your starting point</span><h2 id="who-can-join-title">Who Can Learn Full Stack Web Development?</h2><p>Whether you are starting out or ready for a career change, build the skills to bring ideas to the web.</p></header><div className="row g-3">{[
-        ["graduation-cap", "Students and graduates", "Start building the practical skills for your first IT career."],
-        ["rocket", "Beginners and career switchers", "Get started with no coding experience and progress one step at a time."],
-        ["briefcase", "Working professionals", "Add modern web development skills to your professional toolkit."],
-        ["lightbulb-o", "Freelancers and business owners", "Learn to create websites for your own ideas, services or clients."],
-        ["paint-brush", "Designers", "Turn your visual designs into responsive, working websites."],
-      ].map(([icon, title, text]) => <div className="col-sm-6 col-lg" key={title}><article className="webdev-info-card audience-card"><span className="webdev-info-icon"><i className={`fa fa-${icon}`} aria-hidden="true" /></span><h3>{title}</h3><p>{text}</p></article></div>)}</div><div className="webdev-eligibility"><i className="fa fa-check-circle" aria-hidden="true" /><span><strong>Eligibility:</strong> 10+2 pass. No prior coding knowledge needed.</span></div></div></section>
-      <section className="webdev-content-section webdev-support" aria-labelledby="certificate-support-title"><div className="container"><header className="webdev-section-heading"><span><i className="fa fa-certificate" aria-hidden="true" /> Your next career step</span><h2 id="certificate-support-title">Certificate and Career Support</h2><p>Finish with recognised proof of your learning and practical help to prepare for your next role.</p></header><div className="row g-4"><div className="col-lg-6"><article className="webdev-info-card support-card"><span className="webdev-info-icon"><i className="fa fa-certificate" aria-hidden="true" /></span><h3>Course certificate</h3><p>Every student who completes the course and projects receives an Eduwrap certificate. You can check any certificate on our <Link href="/verify-certificate">Verify Certificate</Link> page, which adds trust for employers.</p><div className="webdev-credentials"><span>ISO 9001:2015 certified</span><span>MSME registered</span><span>Google Certified</span></div></article></div><div className="col-lg-6"><article className="webdev-info-card support-card"><span className="webdev-info-icon"><i className="fa fa-briefcase" aria-hidden="true" /></span><h3>Career preparation</h3><p>Our placement team helps with resume building, portfolio review, GitHub setup and mock interviews, so you are ready to apply for junior frontend, backend, full stack, React and Node.js roles.</p><div className="webdev-credentials"><span>Resume support</span><span>Portfolio review</span><span>Mock interviews</span></div></article></div></div></div></section>
-      <section className="webdev-content-section webdev-modes" aria-labelledby="learning-modes-title"><div className="container"><header className="webdev-section-heading"><span><i className="fa fa-laptop" aria-hidden="true" /> Learn your way</span><h2 id="learning-modes-title">Classroom and Online Full Stack Developer Classes</h2><p>Learn with Eduwrap in the setting that works for you.</p></header><div className="row g-4 justify-content-center"><div className="col-lg-5"><article className="webdev-info-card mode-card"><span className="webdev-info-icon"><i className="fa fa-map-marker" aria-hidden="true" /></span><h3>Classroom training in Zirakpur</h3><p>Learn face to face with mentors, practise live and work with other students.</p></article></div><div className="col-lg-5"><article className="webdev-info-card mode-card"><span className="webdev-info-icon"><i className="fa fa-video-camera" aria-hidden="true" /></span><h3>Online live classes</h3><p>Join from anywhere, interact with mentors in real time and receive the same project-based curriculum and certificate.</p></article></div></div></div></section>
-    </>}
+    {isBasicComputer && <BasicComputerGoogleReviews />}
+    {isDigitalMarketing && <DigitalMarketingGoogleReviews />}
+    {isDataAnalytics && <DataAnalyticsGoogleReviews />}
+    {isTallyAccounting && <TallyGstGoogleReviews />}
+    {isWebDev && <WebDevelopmentGoogleReviews />}
     <Faq items={getCourseFaqs(course.slug)} title={isDigitalMarketing || isAiMl || isDataAnalytics || isCyberSecurity || isAppDev || isAutoCadSketchUp || isBasicComputer || isTallyAccounting ? "Frequently Asked Questions" : isWebDev ? "Web Development Course FAQs" : `Frequently Asked Questions About the ${course.cardTitle} Course`} intro={isDigitalMarketing ? "Quick answers about our digital marketing course in Zirakpur, tools, projects and job support." : isAiMl ? "Quick answers about the AI and ML course in Zirakpur, tools, projects and job support." : isDataAnalytics ? "Clear answers about the course, the tools and career support." : isWebDev ? "Answers about our full stack course, technologies, projects, certificate and career support." : isAppDev ? "Answers about mobile app development training, course tools, projects and career support." : isAutoCadSketchUp ? "Answers about AutoCAD and SketchUp classes, projects, rendering, certificate and fees." : isCyberSecurity || isTallyAccounting ? "Find clear answers about the program, learning experience, practical training and career support." : isBasicComputer ? "Find clear answers about the program, learning experience, practical training and career support." : `Quick answers about the ${course.cardTitle} course, classes, projects and career support.`} />
     <FaqJsonLd items={getCourseFaqs(course.slug)} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
