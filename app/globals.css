@@ -1653,10 +1653,14 @@ body .fs-5 {
   color: #fff !important;
 }
 
-.admission-whatsapp-link:hover {
+.admission-whatsapp-link:hover,
+.admission-whatsapp-link:focus-visible {
   background: #fff;
-  color: #fff !important;
+  color: #212529 !important;
 }
+
+.admission-whatsapp-link:hover i,
+.admission-whatsapp-link:focus-visible i { color: inherit; }
 
 @media (max-width: 991px) {
   .admission-process-steps {
