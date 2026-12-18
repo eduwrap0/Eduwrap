@@ -72,8 +72,13 @@ export async function DELETE(request: NextRequest, context: Context) {
   await connectMongoDB();
   const post = await BlogPost.findById(id.data); if (!post) return apiError("Blog not found", 404);
   const courseSlugs = await Course.find({ _id: { $in: post.courseIds } }).distinct("slug") as string[];
+  const imageUrls = [...new Set([post.featuredImage, post.socialImage].filter((url): url is string => Boolean(url)))];
+  try {
+    await Promise.all(imageUrls.map((url) => deleteBlogImage(url)));
+  } catch {
+    return apiError("Cloudinary could not remove the blog images. The blog was kept; retry deleting it.", 502);
+  }
   await Promise.all([post.deleteOne(), BlogSlugHistory.deleteMany({ blogId: post._id })]);
-  await Promise.allSettled([deleteBlogImage(post.featuredImage), ...(post.socialImage && post.socialImage !== post.featuredImage ? [deleteBlogImage(post.socialImage)] : [])]);
   refresh(post.slug, courseSlugs);
   auditSecurityEvent("blog_deleted", auth.user._id.toString(), post._id.toString());
   return apiSuccess("Blog deleted", {});

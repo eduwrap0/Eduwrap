@@ -156,12 +156,15 @@ export async function deleteBlogImage(imageUrl: string): Promise<boolean> {
     const url = new URL(imageUrl);
     if (url.protocol !== "https:" || url.hostname !== "res.cloudinary.com") return false;
     const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
-    if (parts[0] !== cloudName || parts[1] !== "image" || parts[2] !== "upload") return false;
+    if (parts[0] !== cloudName || parts[1] !== "image" || parts[2] !== "upload") throw new Error("Blog image does not match the configured Cloudinary account.");
     const assets = parts.slice(3);
     if (/^v\d+$/.test(assets[0] || "")) assets.shift();
     publicId = assets.join("/").replace(/\.[a-zA-Z0-9]+$/, "");
-    if (!publicId.startsWith("eduwrap/blog-images/")) return false;
-  } catch { return false; }
+    if (!publicId.startsWith("eduwrap/blog-images/")) throw new Error("Image is not stored in the blog image folder.");
+  } catch (error) {
+    if (error instanceof Error && error.message !== "Invalid URL") throw error;
+    return false;
+  }
   const timestamp = Math.floor(Date.now() / 1000).toString();
   const signature = createHash("sha1").update(`public_id=${publicId}&timestamp=${timestamp}${apiSecret}`).digest("hex");
   const body = new FormData();
