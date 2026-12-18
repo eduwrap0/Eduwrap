@@ -14212,15 +14212,23 @@ footer .footer-copyright p {
   display: block;
 }
 
+.blog-feature-toggle>div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
 .blog-feature-toggle strong {
   color: #51474f;
   font-size: .65rem;
+  white-space: nowrap;
 }
 
 .blog-feature-toggle small {
   margin-top: 2px;
   color: #9a9097;
   font-size: .56rem;
+  white-space: nowrap;
 }
 
 .blog-course-checks {
