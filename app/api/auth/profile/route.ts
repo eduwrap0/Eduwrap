@@ -11,7 +11,7 @@ export const runtime = "nodejs";
 
 export async function PATCH(request: NextRequest) {
   if (!hasValidRequestOrigin(request)) return apiError("Invalid request origin", 403);
-  const auth = await authorizeApi(request, ["admin", "faculty"]);
+  const auth = await authorizeApi(request, ["admin", "editor", "faculty"]);
   if (!auth.ok) return auth.response;
   let body: unknown;
   try { body = await request.json(); } catch { return apiError("Invalid request", 400); }

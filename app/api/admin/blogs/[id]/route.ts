@@ -18,22 +18,23 @@ function duplicateKey(error: unknown): boolean { return typeof error === "object
 function refresh(slug: string, courseSlugs: string[]) { revalidatePath("/"); revalidatePath("/blog"); revalidatePath(`/blog/${slug}`); revalidatePath("/sitemap.xml"); courseSlugs.forEach((course) => revalidatePath(`/courses/${course}`)); }
 
 export async function GET(request: NextRequest, context: Context) {
-  const auth = await authorizeApi(request, "admin"); if (!auth.ok) return auth.response;
+  const auth = await authorizeApi(request, ["admin", "editor"]); if (!auth.ok) return auth.response;
   const id = objectIdSchema.safeParse((await context.params).id); if (!id.success) return validationError(id.error);
   await connectMongoDB();
   const blog = await findHydratedBlogById(id.data);
+  if (auth.user.role === "editor" && blog?.author.id !== auth.user._id.toString()) return apiError("Blog not found", 404);
   return blog ? apiSuccess("Blog retrieved", { blog }) : apiError("Blog not found", 404);
 }
 
 export async function PATCH(request: NextRequest, context: Context) {
   if (!hasValidRequestOrigin(request)) return apiError("Invalid request origin", 403);
-  const auth = await authorizeApi(request, "admin"); if (!auth.ok) return auth.response;
+  const auth = await authorizeApi(request, ["admin", "editor"]); if (!auth.ok) return auth.response;
   const id = objectIdSchema.safeParse((await context.params).id); if (!id.success) return validationError(id.error);
   let body: unknown; try { body = await request.json(); } catch { return apiError("Invalid request", 400); }
   const parsed = blogWriteSchema.safeParse(body); if (!parsed.success) return validationError(parsed.error);
   try {
     await connectMongoDB();
-    const post = await BlogPost.findById(id.data); if (!post) return apiError("Blog not found", 404);
+    const post = await BlogPost.findOne({ _id: id.data, ...(auth.user.role === "editor" ? { authorId: auth.user._id } : {}) }); if (!post) return apiError("Blog not found", 404);
     const [courseCount, reserved] = await Promise.all([
       Course.countDocuments({ _id: { $in: parsed.data.courseIds } }),
       BlogSlugHistory.findOne({ oldSlug: parsed.data.slug, blogId: { $ne: post._id } }).select("_id"),

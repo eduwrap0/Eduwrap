@@ -11,7 +11,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const courseSlug = pathname.startsWith("/courses/") ? pathname.slice("/courses/".length) : "";
   const currentCourse = courseSlug ? courseBySlug(courseSlug) : undefined;
-  const isApplicationPage = pathname === "/login" || pathname.startsWith("/admin/") || pathname.startsWith("/faculty/") || pathname.startsWith("/student/");
+  const isApplicationPage = pathname === "/login" || pathname.startsWith("/admin/") || pathname.startsWith("/editor/") || pathname.startsWith("/faculty/") || pathname.startsWith("/student/");
 
   if (isApplicationPage) return <>{children}</>;
   return (

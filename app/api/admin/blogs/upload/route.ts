@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   if (!hasValidRequestOrigin(request)) return apiError("Invalid request origin", 403);
-  const auth = await authorizeApi(request, "admin"); if (!auth.ok) return auth.response;
+  const auth = await authorizeApi(request, ["admin", "editor"]); if (!auth.ok) return auth.response;
   try {
     const form = await request.formData();
     const file = form.get("file");

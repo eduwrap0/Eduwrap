@@ -34,8 +34,8 @@ export async function getCurrentUser(): Promise<UserDocument | null> {
 
 export async function requirePageRole(role: UserRole): Promise<UserDocument> {
   const user = await getCurrentUser();
-  if (!user) redirect("/login");
-  if (user.role !== role) redirect(roleHome(user.role));
+  if (user === null) return redirect("/login");
+  if (user.role !== role) return redirect(roleHome(user.role));
   return user;
 }
 
@@ -51,6 +51,7 @@ export async function authorizeApi(request: NextRequest, requiredRole?: UserRole
 
 export function roleHome(role: UserRole): string {
   if (role === "admin") return "/admin/dashboard";
+  if (role === "editor") return "/editor/blogs";
   if (role === "faculty") return "/faculty/dashboard";
   return "/student/dashboard";
 }

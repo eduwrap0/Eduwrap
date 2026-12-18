@@ -7,7 +7,7 @@ import { PasswordField } from "@/components/auth/PasswordField";
 interface LoginResponse {
   success: boolean;
   message: string;
-  data?: { user: { role: "admin" | "faculty" | "student" } };
+  data?: { user: { role: "admin" | "editor" | "faculty" | "student" } };
   errors?: Record<string, string[]>;
 }
 
@@ -37,7 +37,7 @@ export function LoginForm() {
         return;
       }
       const role = result.data.user.role;
-      router.replace(role === "admin" ? "/admin/dashboard" : role === "faculty" ? "/faculty/dashboard" : "/student/dashboard");
+      router.replace(role === "admin" ? "/admin/dashboard" : role === "editor" ? "/editor/blogs" : role === "faculty" ? "/faculty/dashboard" : "/student/dashboard");
       router.refresh();
     } catch {
       setError("Unable to reach the server. Please try again.");

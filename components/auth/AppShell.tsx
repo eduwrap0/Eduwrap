@@ -15,6 +15,7 @@ export function AppShell({ user, children }: { user: SafeUser; children: React.R
     { href: "/admin/fees", label: "Fee management", icon: "inr" },
     { href: "/admin/materials", label: "Course materials", icon: "folder-open" },
     { href: "/admin/blogs", label: "Blog management", icon: "newspaper-o" },
+    { href: "/admin/editors", label: "Manage editors", icon: "pencil-square-o" },
     { href: "/admin/gallery", label: "Image gallery", icon: "picture-o" },
     { href: "/admin/video-testimonials", label: "Video testimonials", icon: "video-camera" },
     { href: "/admin/seo", label: "SEO settings", icon: "search" },
@@ -28,8 +29,9 @@ export function AppShell({ user, children }: { user: SafeUser; children: React.R
     { href: "/faculty/students", label: "My students", icon: "users" },
     { href: "/faculty/students/new", label: "Register student", icon: "user-plus" },
   ];
-  const links = user.role === "admin" ? adminLinks : user.role === "faculty" ? facultyLinks : [{ href: "/student/dashboard", label: "My dashboard", icon: "dashboard" }, { href: "/student/materials", label: "Course materials", icon: "folder-open" }];
-  const home = user.role === "admin" ? "/admin/dashboard" : user.role === "faculty" ? "/faculty/dashboard" : "/student/dashboard";
+  const editorLinks = [{ href: "/editor/blogs", label: "Blog management", icon: "newspaper-o" }];
+  const links = user.role === "admin" ? adminLinks : user.role === "editor" ? editorLinks : user.role === "faculty" ? facultyLinks : [{ href: "/student/dashboard", label: "My dashboard", icon: "dashboard" }, { href: "/student/materials", label: "Course materials", icon: "folder-open" }];
+  const home = user.role === "admin" ? "/admin/dashboard" : user.role === "editor" ? "/editor/blogs" : user.role === "faculty" ? "/faculty/dashboard" : "/student/dashboard";
   const roleLabel = user.role.charAt(0).toUpperCase() + user.role.slice(1);
   const currentPage = pathname === `/${user.role}/profile` ? (user.role === "student" ? "Change password" : "My profile") : links.find((link) => pathname === link.href)?.label || roleLabel;
 

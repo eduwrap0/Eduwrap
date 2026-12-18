@@ -156,6 +156,11 @@ export const createFacultySchema = z
   .refine((data) => data.password === data.confirmPassword, { message: "Passwords do not match.", path: ["confirmPassword"] })
   .refine((data) => isDistrictInState(data.state, data.district), { message: "Select a district in the chosen state.", path: ["district"] })
   .refine((data) => new Set(data.courses).size === data.courses.length, { message: "Each course can only be selected once.", path: ["courses"] });
+
+export const createEditorSchema = z.object({ name, email: normalizedEmail, password: strongPassword, confirmPassword: z.string() })
+  .strict()
+  .refine((data) => data.password === data.confirmPassword, { message: "Passwords do not match.", path: ["confirmPassword"] });
+
 export const updateFacultySchema = z
   .object({
     name: name.optional(),

@@ -12,7 +12,7 @@ export const runtime = "nodejs";
 
 export async function PATCH(request: NextRequest) {
   if (!hasValidRequestOrigin(request)) return apiError("Invalid request origin", 403);
-  const auth = await authorizeApi(request, ["admin", "faculty", "student"]);
+  const auth = await authorizeApi(request, ["admin", "editor", "faculty", "student"]);
   if (!auth.ok) return auth.response;
   const rateIdentity = auth.user._id.toString();
   const limit = await checkRateLimit("own-password-change", rateIdentity);

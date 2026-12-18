@@ -38,7 +38,10 @@ type SecurityAction =
   | "faculty_password_reset"
   | "own_profile_updated"
   | "own_password_changed"
-  | "faculty_deleted";
+  | "faculty_deleted"
+  | "editor_created"
+  | "editor_activated"
+  | "editor_deactivated";
 
 export function auditSecurityEvent(action: SecurityAction, actorId?: string, targetId?: string): void {
   console.info(

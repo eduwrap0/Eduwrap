@@ -14231,6 +14231,87 @@ footer .footer-copyright p {
   white-space: nowrap;
 }
 
+.editor-management-page {
+  display: grid;
+  gap: 18px;
+}
+
+.editor-create-card,
+.editor-list-card {
+  padding: 20px;
+}
+
+.editor-create-card>header,
+.editor-list-card>header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.editor-create-card h2,
+.editor-list-card h2 {
+  margin: 4px 0 0;
+  color: #332b31;
+  font-size: 1.1rem;
+  font-weight: 850;
+}
+
+.editor-create-card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.editor-create-card form>label>span {
+  display: block;
+  margin-bottom: 6px;
+  color: #625962;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.editor-create-note {
+  grid-column: 1/-1;
+  margin: 0;
+  color: #817780;
+  font-size: .75rem;
+}
+
+.editor-create-card form>button {
+  justify-self: start;
+}
+
+.editor-account-status {
+  color: #9a5963;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.editor-account-status.is-active {
+  color: #21865e;
+}
+
+.editor-account-action {
+  padding: 6px 10px;
+  border: 1px solid #ded7dc;
+  border-radius: 7px;
+  background: #fff;
+  color: #21865e;
+  font-size: .72rem;
+  font-weight: 750;
+}
+
+.editor-account-action.is-disable {
+  color: #a33d4f;
+}
+
+@media (max-width: 767.98px) {
+  .editor-create-card form {
+    grid-template-columns: 1fr;
+  }
+}
+
 .blog-course-checks {
   display: grid;
   gap: 7px;

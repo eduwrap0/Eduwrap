@@ -1,4 +1,4 @@
-export type UserRole = "admin" | "faculty" | "student";
+export type UserRole = "admin" | "editor" | "faculty" | "student";
 
 export interface SessionPayload {
   userId: string;

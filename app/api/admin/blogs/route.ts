@@ -16,7 +16,7 @@ export const runtime = "nodejs";
 function duplicateKey(error: unknown): boolean { return typeof error === "object" && error !== null && "code" in error && error.code === 11000; }
 
 export async function GET(request: NextRequest) {
-  const auth = await authorizeApi(request, "admin");
+  const auth = await authorizeApi(request, ["admin", "editor"]);
   if (!auth.ok) return auth.response;
   const parsed = adminBlogListQuerySchema.safeParse(Object.fromEntries(request.nextUrl.searchParams.entries()));
   if (!parsed.success) return validationError(parsed.error);
@@ -25,6 +25,7 @@ export async function GET(request: NextRequest) {
     await ensureBlogCourses();
     const { page, limit, search, status, courseId } = parsed.data;
     const filter: Record<string, unknown> = {};
+    if (auth.user.role === "editor") filter.authorId = auth.user._id;
     if (status !== "ALL") filter.status = status;
     if (courseId) filter.courseIds = courseId;
     if (search) filter.$text = { $search: search };
@@ -38,7 +39,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   if (!hasValidRequestOrigin(request)) return apiError("Invalid request origin", 403);
-  const auth = await authorizeApi(request, "admin");
+  const auth = await authorizeApi(request, ["admin", "editor"]);
   if (!auth.ok) return auth.response;
   let body: unknown; try { body = await request.json(); } catch { return apiError("Invalid request", 400); }
   const parsed = blogWriteSchema.safeParse(body);

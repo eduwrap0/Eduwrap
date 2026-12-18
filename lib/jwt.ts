@@ -10,7 +10,7 @@ const audience = "eduwrap-web";
 
 const jwtPayloadSchema = z.object({
   userId: z.string().regex(/^[a-f\d]{24}$/i),
-  role: z.enum(["admin", "faculty", "student"]),
+  role: z.enum(["admin", "editor", "faculty", "student"]),
   iat: z.number().int(),
 });
 

@@ -53,7 +53,7 @@ const userSchema = new Schema<IUser>(
     name: { type: String, required: true, trim: true, minlength: 2, maxlength: 100 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
     password: { type: String, required: true, select: false },
-    role: { type: String, required: true, enum: ["admin", "faculty", "student"], immutable: true, index: true },
+    role: { type: String, required: true, enum: ["admin", "editor", "faculty", "student"], immutable: true, index: true },
     studentId: { type: String, trim: true, uppercase: true },
     facultyId: { type: Schema.Types.ObjectId, ref: "User", index: true },
     facultyIds: [{ type: Schema.Types.ObjectId, ref: "User" }],
