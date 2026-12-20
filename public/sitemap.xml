@@ -1,135 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?> 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"> 
 <url>
-  <loc>http://eduwrap.com/</loc>
+  <loc>https://eduwrap.com/</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses</loc>
+  <loc>https://eduwrap.com/courses</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/digital-marketing</loc>
+  <loc>https://eduwrap.com/courses/digital-marketing</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/artificial-intelligence-machine-learning</loc>
+  <loc>https://eduwrap.com/courses/artificial-intelligence-machine-learning</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/data-analytics</loc>
+  <loc>https://eduwrap.com/courses/data-analytics</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/web-development</loc>
+  <loc>https://eduwrap.com/courses/web-development</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/app-development</loc>
+  <loc>https://eduwrap.com/courses/app-development</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/autocad-sketchup</loc>
+  <loc>https://eduwrap.com/courses/autocad-sketchup</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/cyber-security</loc>
+  <loc>https://eduwrap.com/courses/cyber-security</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/tally-accounting</loc>
+  <loc>https://eduwrap.com/courses/tally-accounting</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/basic-computer-course</loc>
+  <loc>https://eduwrap.com/courses/basic-computer-course</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/about</loc>
+  <loc>https://eduwrap.com/about</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/blog</loc>
+  <loc>https://eduwrap.com/blog</loc>
   <priority>1.0</priority>
   <changefreq>daily</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/contact</loc>
+  <loc>https://eduwrap.com/contact</loc>
   <priority>0.9</priority>
   <changefreq>weekly</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/verify-certificate</loc>
+  <loc>https://eduwrap.com/verify-certificate</loc>
   <priority>0.9</priority>
   <changefreq>weekly</changefreq>
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/courses/artificial-intelligence-machine-learning#course-curriculum</loc>
-  <priority>1.0</priority>
+  <loc>https://eduwrap.com/careers</loc>
+  <priority>0.9</priority>
+  <changefreq>weekly</changefreq>
+  <lastmod>2026-12-15</lastmod>
+</url>
+<url>
+  <loc>https://eduwrap.com/blog-as-guest</loc>
+  <priority>0.9</priority>
+  <changefreq>weekly</changefreq>
+  <lastmod>2026-12-15</lastmod>
+</url>
+<url>
+  <loc>https://eduwrap.com/refer-and-earn</loc>
+  <priority>0.9</priority>
+  <changefreq>weekly</changefreq>
+  <lastmod>2026-12-15</lastmod>
+</url>
+<url>
+  <loc>https://eduwrap.com/franchise-partner</loc>
+  <priority>0.9</priority>
+  <changefreq>weekly</changefreq>
+  <lastmod>2026-12-15</lastmod>
+</url>
+<url>
+  <loc>https://eduwrap.com/work-as-freelancer</loc>
+  <priority>0.9</priority>
+  <changefreq>weekly</changefreq>
+  <lastmod>2026-12-15</lastmod>
+</url>
+<url>
+  <loc>https://eduwrap.com/privacy-policy</loc>
+  <priority>0.9</priority>
+  <changefreq>weekly</changefreq>
+  <lastmod>2026-12-15</lastmod>
+</url>
+<url>
+  <loc>https://eduwrap.com/blog/best-python-libraries-for-ai-and-ml-numpy-pandas-scikit-learn</loc>
+  <priority>0.9</priority>
   <changefreq>daily</changefreq>
-  <lastmod>2026-12-15</lastmod>
+  <lastmod>2026-12-18</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/careers</loc>
+  <loc>https://eduwrap.com/blog/what-is-digital-marketing</loc>
   <priority>0.9</priority>
-  <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
+  <changefreq>daily</changefreq>
+  <lastmod>2026-12-18</lastmod>
 </url>
 <url>
-  <loc>http://eduwrap.com/blog-as-guest</loc>
+  <loc>https://eduwrap.com/blog/data-analyst-roadmap-for-beginners</loc>
   <priority>0.9</priority>
-  <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
-  <loc>http://eduwrap.com/refer-and-earn</loc>
-  <priority>0.9</priority>
-  <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
-  <loc>http://eduwrap.com/franchise-partner</loc>
-  <priority>0.9</priority>
-  <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
-  <loc>http://eduwrap.com/work-as-freelancer</loc>
-  <priority>0.9</priority>
-  <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
-</url>
-<url>
-  <loc>http://eduwrap.com/privacy-policy</loc>
-  <priority>0.9</priority>
-  <changefreq>weekly</changefreq>
-  <lastmod>2026-12-15</lastmod>
+  <changefreq>daily</changefreq>
+  <lastmod>2026-12-18</lastmod>
 </url>
 </urlset>
