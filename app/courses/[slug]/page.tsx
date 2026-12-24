@@ -24,8 +24,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { applySeoMetadata } from "@/lib/seo";
 import { BlogSection } from "@/components/blog/BlogSection";
 import { LearningCtaSection } from "@/components/LearningCtaSection";
-import { connectMongoDB } from "@/lib/mongodb";
-import { ensureBlogCourses, getCoursePublishedBlogs } from "@/lib/blogs";
+import { getCoursePublishedBlogs } from "@/lib/blogs";
 import { getPublicGalleryImages } from "@/lib/gallery";
 import type { BlogPostRecord } from "@/types/blog";
 import type { GalleryImageRecord } from "@/types/gallery";
@@ -117,7 +116,7 @@ export default async function CoursePage({ params }: Props) {
   const isBasicComputer = course.slug === "basic-computer-course";
   let relatedBlogs: BlogPostRecord[] = [];
   let galleryImages: GalleryImageRecord[] = [];
-  try { await connectMongoDB(); await ensureBlogCourses(); [relatedBlogs, galleryImages] = await Promise.all([getCoursePublishedBlogs(course.slug, 3), getPublicGalleryImages()]); } catch { /* Preserve the existing course page when optional feeds are unavailable. */ }
+  try { [relatedBlogs, galleryImages] = await Promise.all([getCoursePublishedBlogs(course.slug, 3), getPublicGalleryImages()]); } catch { /* Preserve the existing course page when optional feeds are unavailable. */ }
 
   const schema = {
     "@context": "https://schema.org",

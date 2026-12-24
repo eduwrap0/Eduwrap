@@ -4,6 +4,7 @@ import { apiError, apiSuccess, validationError } from "@/lib/api-response";
 import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { blogText, ensureBlogCourses, hydrateBlogPosts, sanitizeBlogHtml, type BlogPostSource } from "@/lib/blogs";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicBlogs, revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { adminBlogListQuerySchema, blogWriteSchema } from "@/lib/validators/blog";
 import { BlogPost } from "@/models/BlogPost";
@@ -62,7 +63,7 @@ export async function POST(request: NextRequest) {
       metaDescription: parsed.data.metaDescription || undefined, focusKeyword: parsed.data.focusKeyword || undefined,
       canonicalUrl: parsed.data.canonicalUrl || undefined, publishedAt: published ? new Date() : undefined,
     });
-    revalidatePath("/"); revalidatePath("/blog"); revalidatePath("/sitemap.xml");
+    revalidatePublicHomepage(); revalidatePublicBlogs(); revalidatePath("/"); revalidatePath("/blog"); revalidatePath("/sitemap.xml");
     for (const course of await Course.find({ _id: { $in: post.courseIds } }).select("slug").lean<Array<{ slug: string }>>()) revalidatePath(`/courses/${course.slug}`);
     auditSecurityEvent("blog_created", auth.user._id.toString(), post._id.toString());
     return apiSuccess(published ? "Blog published" : "Draft saved", { blog: (await hydrateBlogPosts([post.toObject() as BlogPostSource]))[0] }, 201);

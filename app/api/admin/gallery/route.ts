@@ -5,6 +5,7 @@ import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { deleteGalleryImage, uploadGalleryImage } from "@/lib/cloudinary";
 import { toGalleryRecord } from "@/lib/gallery";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { GalleryImage } from "@/models/GalleryImage";
 
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
       imageUrl: image.url, cloudinaryPublicId: image.publicId, altTag: normalized[index].altTag,
       isPublic: normalized[index].isPublic, uploadDate, uploadedBy: auth.user._id,
     })));
-    revalidatePath("/");
+    revalidatePublicHomepage(); revalidatePath("/");
     auditSecurityEvent("gallery_images_uploaded", auth.user._id.toString(), images.map((image) => image._id.toString()).join(","));
     return apiSuccess(`${images.length} image${images.length === 1 ? "" : "s"} uploaded`, { images: images.map((image) => toGalleryRecord(image.toObject())) }, 201);
   } catch {

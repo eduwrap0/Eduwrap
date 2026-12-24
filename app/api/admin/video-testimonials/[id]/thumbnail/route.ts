@@ -5,6 +5,7 @@ import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { deleteTestimonialThumbnail, uploadTestimonialThumbnail } from "@/lib/cloudinary";
 import { MAX_TESTIMONIAL_THUMBNAIL_BYTES } from "@/lib/video-testimonial-limits";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { objectIdSchema } from "@/lib/validators/auth";
 import { toVideoTestimonialRecord } from "@/lib/video-testimonials";
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest, context: Context) {
       try { cleanupWarning = !(await deleteTestimonialThumbnail(current.thumbnailPublicId)); }
       catch { cleanupWarning = true; }
     }
-    revalidatePath("/");
+    revalidatePublicHomepage(); revalidatePath("/");
     auditSecurityEvent("video_testimonial_thumbnail_updated", auth.user._id.toString(), updated._id.toString());
     return apiSuccess(cleanupWarning ? "Thumbnail updated, but the previous thumbnail could not be deleted from Cloudinary." : "Thumbnail updated", { testimonial: toVideoTestimonialRecord(updated.toObject()) });
   } catch (error) { return apiError(error instanceof Error ? error.message : "Unable to update thumbnail", 500); }

@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { apiError, apiSuccess, validationError } from "@/lib/api-response";
 import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { galleryBulkVisibilitySchema } from "@/lib/validators/gallery";
 import { GalleryImage } from "@/models/GalleryImage";
@@ -16,7 +17,7 @@ export async function PATCH(request: NextRequest) {
     await connectMongoDB();
     const result = await GalleryImage.updateMany({ _id: { $in: parsed.data.ids } }, { $set: { isPublic: parsed.data.isPublic } });
     if (!result.matchedCount) return apiError("No matching gallery images were found", 404);
-    revalidatePath("/");
+    revalidatePublicHomepage(); revalidatePath("/");
     auditSecurityEvent(parsed.data.isPublic ? "gallery_images_published" : "gallery_images_hidden", auth.user._id.toString(), parsed.data.ids.join(","));
     return apiSuccess(`${result.modifiedCount} image${result.modifiedCount === 1 ? "" : "s"} updated`, { modifiedCount: result.modifiedCount });
   } catch { return apiError("Unable to update gallery visibility", 500); }

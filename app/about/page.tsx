@@ -48,7 +48,7 @@ export default function AboutPage() {
       <div className="container"><div className="row align-items-center g-5">
         <div className="col-lg-6">
           <div className="about-story-visual">
-            <Image src="/assets/images/eduwrap2.webp" alt="Eduwrap learners collaborating during a practical session" width={720} height={520} className="about-story-image" />
+            <Image src="/assets/images/eduwrap2.webp" alt="Eduwrap learners collaborating during a practical session" width={720} height={520} className="about-story-image" priority />
             <div className="about-story-note"><i className="fa fa-quote-left" aria-hidden="true" /><p>Practical learning.<br />Real confidence.</p></div>
           </div>
         </div>

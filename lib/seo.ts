@@ -1,21 +1,25 @@
 import "server-only";
 import type { Metadata } from "next";
-import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { site } from "@/content/site";
 import { connectMongoDB } from "@/lib/mongodb";
+import { PUBLIC_SEO_TAG } from "@/lib/public-cache";
 import { SeoSettings, type ISeoPageSettings, type ISeoSettings } from "@/models/SeoSettings";
 
 export type SeoSettingsRecord = Pick<ISeoSettings, "pages">;
 
 const emptySettings: SeoSettingsRecord = { pages: [] };
 
-export const getSeoSettings = cache(async (): Promise<SeoSettingsRecord> => {
-  try {
-    await connectMongoDB();
-    const settings = await SeoSettings.findOne({ key: "global" }).select("pages.path pages.title pages.description pages.keywords pages.canonicalUrl pages.openGraphTitle pages.openGraphDescription pages.openGraphImage").lean<SeoSettingsRecord | null>();
-    return settings || emptySettings;
-  } catch { return emptySettings; }
-});
+const getCachedSeoSettings = unstable_cache(async (): Promise<SeoSettingsRecord> => {
+  await connectMongoDB();
+  const settings = await SeoSettings.findOne({ key: "global" }).select("pages.path pages.title pages.description pages.keywords pages.canonicalUrl pages.openGraphTitle pages.openGraphDescription pages.openGraphImage").lean<SeoSettingsRecord | null>();
+  return settings || emptySettings;
+}, ["public-seo-settings"], { revalidate: 300, tags: [PUBLIC_SEO_TAG] });
+
+export async function getSeoSettings(): Promise<SeoSettingsRecord> {
+  try { return await getCachedSeoSettings(); }
+  catch { return emptySettings; }
+}
 
 function normalizePath(path: string) { return path !== "/" ? path.replace(/\/+$/, "") : "/"; }
 

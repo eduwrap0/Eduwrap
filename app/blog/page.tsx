@@ -3,10 +3,9 @@ import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogCourseFilter } from "@/components/blog/BlogCourseFilter";
-import { ensureBlogCourses, getBlogCourses, getPublishedBlogPage } from "@/lib/blogs";
+import { getBlogCourses, getPublishedBlogPage } from "@/lib/blogs";
 import { pageMetadata } from "@/lib/metadata";
 import { applySeoMetadata } from "@/lib/seo";
-import { connectMongoDB } from "@/lib/mongodb";
 import { publicBlogListQuerySchema } from "@/lib/validators/blog";
 
 const defaultMetadata: Metadata = pageMetadata(
@@ -34,8 +33,6 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   });
   const query = parsed.success ? parsed.data : { page: 1, search: "", course: "" };
 
-  await connectMongoDB();
-  await ensureBlogCourses();
   const [result, courses] = await Promise.all([
     getPublishedBlogPage({ page: query.page, search: query.search, courseSlug: query.course }),
     getBlogCourses(),

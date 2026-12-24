@@ -4,6 +4,7 @@ import { apiError, apiSuccess, validationError } from "@/lib/api-response";
 import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { deleteTestimonialThumbnail, deleteTestimonialVideo, uploadTestimonialThumbnail, uploadTestimonialVideo } from "@/lib/cloudinary";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { videoTestimonialFieldsSchema } from "@/lib/validators/video-testimonial";
 import { MAX_TESTIMONIAL_THUMBNAIL_BYTES, MAX_TESTIMONIAL_UPLOAD_BODY_BYTES, MAX_TESTIMONIAL_VIDEO_LABEL } from "@/lib/video-testimonial-limits";
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
   try {
     await connectMongoDB();
     const testimonial = await VideoTestimonial.create({ ...parsed.data, videoUrl: uploaded.url, cloudinaryPublicId: uploaded.publicId, thumbnailUrl: uploadedThumbnail?.url, thumbnailPublicId: uploadedThumbnail?.publicId, uploadDate: new Date(), uploadedBy: auth.user._id });
-    revalidatePath("/"); auditSecurityEvent("video_testimonial_created", auth.user._id.toString(), testimonial._id.toString());
+    revalidatePublicHomepage(); revalidatePath("/"); auditSecurityEvent("video_testimonial_created", auth.user._id.toString(), testimonial._id.toString());
     return apiSuccess("Video testimonial uploaded", { testimonial: toVideoTestimonialRecord(testimonial.toObject()) }, 201);
   } catch {
     await deleteTestimonialVideo(uploaded.publicId).catch(() => undefined);

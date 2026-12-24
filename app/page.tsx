@@ -19,8 +19,7 @@ import { courses } from "@/content/courses";
 import { homeFaqs } from "@/content/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { applySeoMetadata } from "@/lib/seo";
-import { connectMongoDB } from "@/lib/mongodb";
-import { ensureBlogCourses, getFeaturedPublishedBlogs } from "@/lib/blogs";
+import { getFeaturedPublishedBlogs } from "@/lib/blogs";
 import { getPublicGalleryImages } from "@/lib/gallery";
 import { getPublicVideoTestimonials } from "@/lib/video-testimonials";
 import type { BlogPostRecord } from "@/types/blog";
@@ -74,7 +73,7 @@ export default async function HomePage() {
   let featuredBlogs: BlogPostRecord[] = [];
   let galleryImages: GalleryImageRecord[] = [];
   let videoTestimonials: VideoTestimonialRecord[] = [];
-  try { await connectMongoDB(); await ensureBlogCourses(); [featuredBlogs, galleryImages, videoTestimonials] = await Promise.all([getFeaturedPublishedBlogs(3), getPublicGalleryImages(), getPublicVideoTestimonials()]); } catch { /* Keep the public homepage available if optional database content is unavailable. */ }
+  try { [featuredBlogs, galleryImages, videoTestimonials] = await Promise.all([getFeaturedPublishedBlogs(3), getPublicGalleryImages(), getPublicVideoTestimonials()]); } catch { /* Keep the public homepage available if optional database content is unavailable. */ }
   return <main>
     <Hero
       home
@@ -104,6 +103,17 @@ export default async function HomePage() {
     />)}</section>
     <ImpactNumbers description="Every number here reflects students who chose Eduwrap, our computer center in Zirakpur. For 8+ years, we've built IT, marketing, data, design and accounts skills for students and professionals." />
     <LeadForm sectionId="home-demo" />
+    {videoTestimonials.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": videoTestimonials.map((video) => ({
+        "@type": "VideoObject",
+        name: `${video.studentName}'s student story | Eduwrap`,
+        description: video.videoAltText,
+        ...(video.thumbnailUrl ? { thumbnailUrl: video.thumbnailUrl } : {}),
+        uploadDate: video.uploadDate,
+        contentUrl: video.videoUrl,
+      })),
+    }).replace(/</g, "\\u003c") }} />}
     <VideoTestimonials testimonials={videoTestimonials} />
     <HomeGoogleReviews />
     <PracticalCoursesSection />

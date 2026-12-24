@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { apiError, apiSuccess, validationError } from "@/lib/api-response";
 import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicBlogs, revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { objectIdSchema } from "@/lib/validators/auth";
 import { blogStatusSchema } from "@/lib/validators/blog";
@@ -23,7 +24,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   post.status = parsed.data.status;
   post.publishedAt = parsed.data.status === BlogStatus.Published ? post.publishedAt || new Date() : undefined;
   await post.save();
-  revalidatePath("/"); revalidatePath("/blog"); revalidatePath(`/blog/${post.slug}`); revalidatePath("/sitemap.xml");
+  revalidatePublicHomepage(); revalidatePublicBlogs(); revalidatePath("/"); revalidatePath("/blog"); revalidatePath(`/blog/${post.slug}`); revalidatePath("/sitemap.xml");
   for (const slug of await Course.find({ _id: { $in: post.courseIds } }).distinct("slug") as string[]) revalidatePath(`/courses/${slug}`);
   auditSecurityEvent(parsed.data.status === BlogStatus.Published ? "blog_published" : "blog_unpublished", auth.user._id.toString(), post._id.toString());
   return apiSuccess(parsed.data.status === BlogStatus.Published ? "Blog published" : "Blog unpublished", { status: post.status, publishedAt: post.publishedAt?.toISOString() });

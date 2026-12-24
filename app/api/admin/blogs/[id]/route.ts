@@ -5,6 +5,7 @@ import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { blogText, findHydratedBlogById, sanitizeBlogHtml } from "@/lib/blogs";
 import { deleteBlogImage } from "@/lib/cloudinary";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicBlogs, revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { objectIdSchema } from "@/lib/validators/auth";
 import { blogWriteSchema } from "@/lib/validators/blog";
@@ -15,7 +16,7 @@ import { BlogStatus } from "@/types/blog";
 
 type Context = { params: Promise<{ id: string }> };
 function duplicateKey(error: unknown): boolean { return typeof error === "object" && error !== null && "code" in error && error.code === 11000; }
-function refresh(slug: string, courseSlugs: string[]) { revalidatePath("/"); revalidatePath("/blog"); revalidatePath(`/blog/${slug}`); revalidatePath("/sitemap.xml"); courseSlugs.forEach((course) => revalidatePath(`/courses/${course}`)); }
+function refresh(slug: string, courseSlugs: string[]) { revalidatePublicHomepage(); revalidatePublicBlogs(); revalidatePath("/"); revalidatePath("/blog"); revalidatePath(`/blog/${slug}`); revalidatePath("/sitemap.xml"); courseSlugs.forEach((course) => revalidatePath(`/courses/${course}`)); }
 
 export async function GET(request: NextRequest, context: Context) {
   const auth = await authorizeApi(request, ["admin", "editor"]); if (!auth.ok) return auth.response;

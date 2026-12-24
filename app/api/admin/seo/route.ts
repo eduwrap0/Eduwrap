@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { apiError, apiSuccess, validationError } from "@/lib/api-response";
 import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicSeo } from "@/lib/public-cache";
 import { seoSettingsSchema } from "@/lib/validators/seo";
 import { SeoSettings } from "@/models/SeoSettings";
 import { deleteSeoOgImage } from "@/lib/cloudinary";
@@ -52,7 +53,7 @@ export async function PUT(request: NextRequest) {
     const replacedImages = [...new Set(previousImages.filter((url) => !retainedImages.has(url)))];
     const cleanup = await Promise.allSettled(replacedImages.map(deleteSeoOgImage));
     const cleanupFailed = cleanup.some((result) => result.status === "rejected");
-    revalidatePath("/", "layout");
+    revalidatePublicSeo(); revalidatePath("/", "layout");
     return apiSuccess(cleanupFailed ? "SEO settings saved, but an old OG image could not be removed" : "SEO settings saved", { pages, cleanupWarning: cleanupFailed });
   } catch { return apiError("Unable to save SEO settings", 500); }
 }

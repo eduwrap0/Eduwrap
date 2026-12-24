@@ -5,6 +5,7 @@ import { authorizeApi, hasValidRequestOrigin } from "@/lib/auth";
 import { deleteGalleryImage } from "@/lib/cloudinary";
 import { toGalleryRecord } from "@/lib/gallery";
 import { connectMongoDB } from "@/lib/mongodb";
+import { revalidatePublicHomepage } from "@/lib/public-cache";
 import { auditSecurityEvent } from "@/lib/security-audit";
 import { objectIdSchema } from "@/lib/validators/auth";
 import { galleryUpdateSchema } from "@/lib/validators/gallery";
@@ -22,7 +23,7 @@ export async function PATCH(request: NextRequest, context: Context) {
     await connectMongoDB();
     const image = await GalleryImage.findByIdAndUpdate(id.data, { $set: parsed.data }, { returnDocument: "after", runValidators: true });
     if (!image) return apiError("Gallery image not found", 404);
-    revalidatePath("/");
+    revalidatePublicHomepage(); revalidatePath("/");
     auditSecurityEvent("gallery_image_updated", auth.user._id.toString(), image._id.toString());
     return apiSuccess("Image updated", { image: toGalleryRecord(image.toObject()) });
   } catch { return apiError("Unable to update gallery image", 500); }
@@ -39,7 +40,7 @@ export async function DELETE(request: NextRequest, context: Context) {
     const removed = await deleteGalleryImage(image.cloudinaryPublicId);
     if (!removed) return apiError("The image could not be removed from Cloudinary", 502);
     await image.deleteOne();
-    revalidatePath("/");
+    revalidatePublicHomepage(); revalidatePath("/");
     auditSecurityEvent("gallery_image_deleted", auth.user._id.toString(), image._id.toString());
     return apiSuccess("Image deleted", {});
   } catch { return apiError("Unable to delete gallery image", 500); }
