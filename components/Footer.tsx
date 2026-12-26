@@ -43,6 +43,9 @@ export function Footer({ description = "Computer courses in Zirakpur with practi
 
 function FooterColumn({ title, links, highlightLast = false }: { title: string; links: [string, string, string?][]; highlightLast?: boolean }) {
   return <div className="col-md-3 col-sm-6 mb-4 pt-2"><h5 className="text-light"><b>{title}</b><hr /></h5><ul className="footer-list">
-    {links.map(([label, href, icon], index) => <li className={index === 0 ? "pt-1" : "pt-3"} key={label}><Link href={href} className={`footr-decor${icon ? " footer-contact-link" : ""}${highlightLast && index === links.length - 1 ? " fw-bold text-warning" : ""}`} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>{icon && <i className={`fa fa-${icon}`} aria-hidden="true" />}{label}</Link></li>)}
+    {links.map(([label, href, icon], index) => {
+      const opensNewTab = href.startsWith("http") || href === "/sitemap.xml";
+      return <li className={index === 0 ? "pt-1" : "pt-3"} key={label}><Link href={href} className={`footr-decor${icon ? " footer-contact-link" : ""}${highlightLast && index === links.length - 1 ? " fw-bold text-warning" : ""}`} target={opensNewTab ? "_blank" : undefined} rel={opensNewTab ? "noopener noreferrer" : undefined}>{icon && <i className={`fa fa-${icon}`} aria-hidden="true" />}{label}</Link></li>;
+    })}
   </ul></div>;
 }
