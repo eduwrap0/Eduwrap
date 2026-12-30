@@ -58,7 +58,7 @@ export function CertificateVerifier() {
   return <div className="certificate-portal-shell">
     <section className="certificate-search-card" aria-labelledby="certificate-search-title">
       <header>
-        <div className="certificate-authority-mark"><Image src="/assets/images/logo-dark-cf3f5756.webp" alt="Eduwrap" width={1932} height={426} priority /></div>
+        <div className="certificate-authority-mark"><Image src="/assets/images/logo-dark.webp" alt="Eduwrap" width={1932} height={426} priority /></div>
         <div><span>Official records portal</span><h2 id="certificate-search-title">Verify a certificate</h2><p>Enter the complete certificate number exactly as printed on the document.</p></div>
       </header>
       <form onSubmit={verify} noValidate>
