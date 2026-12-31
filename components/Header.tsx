@@ -61,7 +61,6 @@ export function Header() {
                   <li key={course.slug}>
                     <Link className={`dropdown-item${pathname === `/courses/${course.slug}` ? " active" : ""}`} href={`/courses/${course.slug}`} aria-current={pathname === `/courses/${course.slug}` ? "page" : undefined} onClick={closeMenu}>
                       <span>{course.cardTitle}</span>
-                      <i className="fa fa-angle-right" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}

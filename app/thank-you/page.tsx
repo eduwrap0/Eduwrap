@@ -9,7 +9,7 @@ export default function ThankYouPage() {
     <section className="container">
       <div className="thank-you-card">
         <Link href="/" className="thank-you-logo" aria-label="Eduwrap home">
-          <Image src="/assets/images/logo-dark-cf3f5756.webp" alt="Eduwrap" width={1932} height={426} priority />
+          <Image src="/assets/images/logo-dark.webp" alt="Eduwrap" width={1932} height={426} priority />
         </Link>
         <div className="success-icon" aria-hidden="true"><i className="fa fa-check" /></div>
         <span className="thank-you-eyebrow">Enquiry submitted</span>
