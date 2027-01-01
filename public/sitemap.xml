@@ -133,6 +133,11 @@
   <lastmod>2027-01-01</lastmod>
 </url>
 <url>
+  <loc>https://eduwrap.com/blog/basic-computer-skills-every-job-seeker-needs</loc>
+  <priority>0.9</priority>
+  <changefreq>weekly</changefreq>
+</url>
+<url>
   <loc>https://eduwrap.com/blog/best-python-libraries-for-ai-and-ml-numpy-pandas-scikit-learn</loc>
   <priority>0.9</priority>
   <changefreq>daily</changefreq>
