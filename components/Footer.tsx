@@ -3,7 +3,7 @@ import Link from "next/link";
 import { site, socialProfiles } from "@/content/site";
 
 const workLinks: [string, string][] = [["Careers", "/careers"], ["Blog As Guest", "/blog-as-guest"], ["Refer And Earn", "/refer-and-earn"], ["Franchise Partner", "/franchise-partner"], ["Work As Freelancer", "/work-as-freelancer"]];
-const quickLinks: [string, string][] = [["About", "/about"], ["Blog", "/blog"], ["FAQ's", "/#faqs"], ["Sitemap", "/sitemap.xml"], ["Privacy Policy", "/privacy-policy"]];
+const quickLinks: [string, string][] = [["About", "/about"], ["Blog", "/blog"], ["FAQ's", "/#faqs"], ["Sitemap", "/sitemap.xml"], ["Privacy Policy", "/privacy-policy"], ["Terms and Conditions", "/terms-and-conditions"]];
 const certifications = [
   { src: "/assets/images/certified/eduwrap-iso.webp", alt: "Eduwrap ISO 9001:2015 certified", caption: "ISO 9001:2015 certified", width: 1595, height: 667 },
   { src: "/assets/images/certified/Eduwrap-msme.webp", alt: "Eduwrap registered with the Ministry of Micro, Small and Medium Enterprises", caption: "MSME registered", width: 616, height: 254 },

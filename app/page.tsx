@@ -8,6 +8,7 @@ import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { BatchImages, ImpactNumbers } from "@/components/SocialProof";
 import { VideoTestimonials } from "@/components/VideoTestimonials";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { HomeCertificationSection } from "@/components/HomeCertificationSection";
 import { CareerLearningSection } from "@/components/CareerLearningSection";
 import { PracticalCoursesSection } from "@/components/PracticalCoursesSection";
 import { AdmissionProcess } from "@/components/AdmissionProcess";
@@ -120,6 +121,7 @@ export default async function HomePage() {
     <WhyChooseUs content={{ title: "Why Choose Eduwrap as Your Computer Institute?", intro: "A good course gives you more than lessons. You need someone to guide you, time to practise and a chance to use what you learn. At Eduwrap we focus on all three.", reasons: [ { icon: "users", title: "Learn from experienced mentors", text: "Our trainers explain each topic in plain words. Ask questions, clear doubts and learn at a pace that builds confidence." }, { icon: "life-ring", title: "Practise in every class", text: "You learn more when you use your skills. Our practical skill courses include tasks and exercises that help you apply what you've learned." }, { icon: "laptop", title: "Build projects you can show", text: "Real projects give you work for your portfolio and show employers what you can do." }, { icon: "comments", title: "Get ready for your first job", text: "Resume help, interview practice and career guidance prepare you for your next step." } ] }} />
     <EligibilitySection />
     <AdmissionProcess />
+    <HomeCertificationSection />
     <CareerLearningSection />
     <Faq items={homeFaqs} title="Frequently Asked Questions" />
     <FaqJsonLd items={homeFaqs} />

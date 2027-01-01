@@ -22,6 +22,6 @@ export default async function SeoSettingsPage() {
   const initial = {
     pages: stored.pages.map((page) => ({ path: page.path, title: page.title || "", description: page.description || "", keywords: page.keywords || [], canonicalUrl: page.canonicalUrl || "", openGraphTitle: page.openGraphTitle || "", openGraphDescription: page.openGraphDescription || "", openGraphImage: page.openGraphImage || "" })),
   };
-  const suggestedPaths = ["/", "/about", "/courses", ...courses.map((course) => `/courses/${course.slug}`), "/blog", ...blogPaths, "/contact", "/verify-certificate", "/privacy-policy", "/thank-you", ...opportunities.map((page) => `/${page.slug}`)];
+  const suggestedPaths = ["/", "/about", "/courses", ...courses.map((course) => `/courses/${course.slug}`), "/blog", ...blogPaths, "/contact", "/verify-certificate", "/privacy-policy", "/terms-and-conditions", "/thank-you", ...opportunities.map((page) => `/${page.slug}`)];
   return <SeoSettingsManager initial={initial} suggestedPaths={suggestedPaths} />;
 }

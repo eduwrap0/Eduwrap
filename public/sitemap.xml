@@ -127,6 +127,12 @@
   <lastmod>2026-12-15</lastmod>
 </url>
 <url>
+  <loc>https://eduwrap.com/terms-and-conditions</loc>
+  <priority>0.7</priority>
+  <changefreq>monthly</changefreq>
+  <lastmod>2027-01-01</lastmod>
+</url>
+<url>
   <loc>https://eduwrap.com/blog/best-python-libraries-for-ai-and-ml-numpy-pandas-scikit-learn</loc>
   <priority>0.9</priority>
   <changefreq>daily</changefreq>

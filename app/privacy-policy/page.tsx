@@ -20,7 +20,7 @@ const sections = [
   { title: "Your Choices", content: <>You may ask us to access, correct, or delete personal information you have submitted, or withdraw consent for optional communications. Some information may need to be retained where required for legal, security, or legitimate record-keeping purposes.</> },
   { title: "Children's Privacy", content: <>Our website is not intended to collect personal information directly from children without appropriate parent or guardian involvement. If you believe a child has submitted information improperly, please contact us so we can review it.</> },
   { title: "External Links", content: <>Our website may link to third-party websites and social platforms. Their privacy practices are governed by their own policies, and Eduwrap is not responsible for how those external services handle information.</> },
-  { title: "Policy Updates", content: <>We may update this policy when our services, technology, or obligations change. The latest version will be posted on this page with a revised effective date.</> },
+  { title: "Policy Updates", content: <>We may update this policy when our services, technology, or obligations change. The latest version will be posted on this page with a revised effective date. Please check <a href="https://eduwrap.com/privacy-policy">https://eduwrap.com/privacy-policy</a> from time to time so you know about any changes.</> },
 ];
 
 export default function PrivacyPolicyPage() {
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
     <Hero compact title="Privacy Policy" text="How Eduwrap handles information shared through our website and services." />
     <section className="privacy-policy-section"><div className="container"><div className="privacy-policy-layout">
       <aside className="privacy-policy-summary"><i className="fa fa-shield" aria-hidden="true" /><h2>Your Privacy Matters</h2><p>We aim to handle your information responsibly and transparently.</p><small>Effective: August 6, 2026</small></aside>
-      <div className="privacy-policy-content"><p className="privacy-policy-lead">This Privacy Policy explains how {site.name} collects and uses information when you visit our website, contact us, or enquire about our programs.</p>{sections.map((section) => <section key={section.title}><h2>{section.title}</h2><p>{section.content}</p></section>)}<section><h2>Contact Us</h2><p>For privacy questions or requests, email <a href={`mailto:${site.email}`}>{site.email}</a>, call <a href={site.phoneHref}>{site.phone}</a>, or write to us at {site.address}.</p></section></div>
+      <div className="privacy-policy-content"><p className="privacy-policy-lead">This Privacy Policy explains how {site.name} collects and uses information when you visit our website, contact us, or enquire about our programs. This policy applies when you visit our website, <a href="https://eduwrap.com/">https://eduwrap.com/</a>, or send us an enquiry about our programs.</p>{sections.map((section) => <section key={section.title}><h2>{section.title}</h2><p>{section.content}</p></section>)}<section><h2>Contact Us</h2><p>For privacy questions or requests, email <a href={`mailto:${site.email}`}>{site.email}</a>, call <a href={site.phoneHref}>{site.phone}</a>, or write to us at {site.address}.</p></section></div>
     </div></div></section>
   </main>;
 }
