@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const course = courseBySlug(slug);
   if (!course) return {};
-  const defaults = pageMetadata(course.title, course.description, `/courses/${slug}`, course.keywords);
+  const defaults = pageMetadata(course.title, course.description, `/courses/${slug}`);
   if (course.slug === "web-development") {
     const image = `${site.url}/assets/images/web-development.webp`;
     defaults.openGraph = { ...defaults.openGraph, title: "Web Development Course in Zirakpur | Full Stack Training – Eduwrap", description: "Learn full stack web development in Zirakpur with live projects, expert mentors, certificate and placement assistance.", images: [image] };

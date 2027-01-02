@@ -12,7 +12,6 @@ const defaultMetadata: Metadata = pageMetadata(
   "Eduwrap Blog | Technology, Careers & Course Guides",
   "Practical technology tutorials, career advice, and course guides from Eduwrap mentors.",
   "/blog",
-  ["technology blog", "career advice", "course guides"],
 );
 export async function generateMetadata(): Promise<Metadata> { return applySeoMetadata("/blog", defaultMetadata); }
 

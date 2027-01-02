@@ -12,7 +12,6 @@ const defaultMetadata: Metadata = pageMetadata(
   "About Eduwrap | Computer Training Institute in Zirakpur",
   "Eduwrap is an ISO 9001:2015 certified computer training institute in Zirakpur near Chandigarh. Practical courses, expert mentors, real projects and career support since 2022.",
   "/about",
-  ["about Eduwrap", "computer training institute in Zirakpur", "ISO certified computer institute", "computer institute near Chandigarh", "practical computer courses Zirakpur", "web development course Zirakpur", "data analytics course Zirakpur", "Eduwrap"],
 );
 export async function generateMetadata(): Promise<Metadata> {
   const title = "About Eduwrap | Computer Training Institute in Zirakpur";

@@ -8,13 +8,7 @@ const path = "/terms-and-conditions";
 const title = "Terms and Conditions | Eduwrap Computer Training Institute";
 const description = "Read the terms and conditions for Eduwrap Computer Training Institute courses, demo classes, admissions, fees, refunds, certificates, placement assistance and website use.";
 const defaultMetadata: Metadata = {
-  ...pageMetadata(title, description, path, [
-    "Eduwrap terms and conditions",
-    "Eduwrap course terms",
-    "computer training institute terms and conditions",
-    "course admission and refund terms",
-    "Eduwrap student policies",
-  ]),
+  ...pageMetadata(title, description, path),
   robots: { index: true, follow: true },
 };
 

@@ -47,7 +47,6 @@ export async function applySeoMetadata(path: string, defaults: Metadata): Promis
     ...defaults,
     ...(title ? { title } : {}),
     ...(description ? { description } : {}),
-    ...(seo.keywords?.length ? { keywords: seo.keywords } : {}),
     alternates: { ...defaults.alternates, ...(canonical ? { canonical } : {}) },
     openGraph: {
       ...defaultOg,

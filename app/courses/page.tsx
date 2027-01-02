@@ -40,9 +40,7 @@ const courseListSchema = {
   })),
 };
 const defaultMetadata: Metadata = {
-  ...pageMetadata(title, description, "/courses", [
-    "computer courses in Zirakpur near Chandigarh", "job oriented courses in Zirakpur", "professional computer courses in Zirakpur", "computer classes in Zirakpur", "IT courses in Zirakpur near Chandigarh", "professional IT training in Zirakpur", "short term computer courses in Zirakpur", "computer training institute in Zirakpur", "best computer institute in Zirakpur",
-  ]),
+  ...pageMetadata(title, description, "/courses"),
   robots: { index: true, follow: true },
 };
 export async function generateMetadata(): Promise<Metadata> { return applySeoMetadata("/courses", defaultMetadata); }
