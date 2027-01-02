@@ -13,7 +13,7 @@ export function ImpactNumbers({ eyebrow = "Eduwrap in numbers", title = "Trusted
         <p>{description}</p>
       </div>
       <div className="impact-grid">
-        <Metric icon="clock-o" value="8+" label="Years of Experience" text="Years dedicated to practical, career-focused learning." />
+        <Metric icon="clock-o" value="8+ Years" label="Experienced Faculty" text="Years dedicated to practical, career-focused learning." />
         <Metric icon="briefcase" value="100%" label="Job Assistance" text="Career guidance and support for every eligible learner." />
         <Metric icon="star" value="4.9" label="Learner Rating" text="Trusted by learners for training and mentor support." />
         <Metric icon="users" value="1200+" label="Students Trained" text="Learners supported across our professional courses." featured />

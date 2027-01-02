@@ -17590,8 +17590,13 @@ main.course-detail-page .hero-content>.pt-4 .btn.btn-outline-light:hover {
   padding: 0 !important;
 }
 
+.hero-shared-stats>div:nth-child(2) {
+  flex-grow: 1.1;
+}
+
 .hero-shared-stats .boxsml {
   display: flex;
+  height: 100%;
   min-width: 0;
   min-height: 60px;
   align-items: center;
@@ -17604,7 +17609,7 @@ main.course-detail-page .hero-content>.pt-4 .btn.btn-outline-light:hover {
 
 .hero-shared-stats .boxsml>.col-sm-4 {
   display: flex;
-  flex: 0 0 34%;
+  flex: 0 0 min(34%, 56px);
   width: auto;
   align-items: center;
   justify-content: center;
@@ -17612,7 +17617,8 @@ main.course-detail-page .hero-content>.pt-4 .btn.btn-outline-light:hover {
 }
 
 .hero-shared-stats .boxsml>.col-sm-8 {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  min-width: 0;
   width: auto;
   padding: 0;
 }
@@ -17637,6 +17643,12 @@ main.course-detail-page .hero-content>.pt-4 .btn.btn-outline-light:hover {
   color: #29252a;
   font-size: .90rem;
   line-height: 1.15;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .home-hero-stats .hero-stat-value {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 767.98px) {

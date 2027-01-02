@@ -18,7 +18,7 @@ export function Hero({ title, text, supportingText, compact = false, compactHeig
         {supportingText && <p className={`mb-5 text-light${home ? " home-hero-supporting-text" : " small"}`}>{supportingText}</p>}
         {showStats && <div className={`d-flex justify-content-center hero-stats hero-shared-stats${home ? " home-hero-stats justify-content-lg-start mb-4" : compact ? " compact-hero-stats" : ""}`} aria-label="Eduwrap training statistics">
           <Stat icon="people_16534299.webp" value="1200+" label="Students" />
-          <Stat icon="experience_2303934.webp" value="8+ Years" label="Experience" middle />
+          <Stat icon="experience_2303934.webp" value="8+ Years" label="Experienced Faculty" middle />
           <Stat icon="mark_16151970.webp" value="100% Job" label="Assistance" />
         </div>}
         <div className={`hero-trust-strip${home ? " home-hero-trust-strip" : ""}`} aria-label="Institute certifications and registrations">
